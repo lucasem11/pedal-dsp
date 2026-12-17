@@ -1,0 +1,64 @@
+/* Carbono azul: metal preto, cantos retos e LCD azul da primeira referencia. */
+body.retro.skin-carbon {
+  --cyan: #42b9ff; --blue: #54a8e9; --orange: #75caff;
+  color: #d0d0d0;
+  background: radial-gradient(ellipse at 50% 0,#36393c,#141617 55%,#090a0b);
+}
+.skin-carbon .deck-title {
+  border-color: #85888c #070808 #050505;
+  border-radius: 2px;
+  background: linear-gradient(150deg,#cbd2db 0,#59616a 3%,#111315 8%,transparent 17%),linear-gradient(#626365 0,#101112 32%,#070809 52%,#2b2d2e 94%,#090a0a);
+  box-shadow: inset 0 1px #d0d4d9,inset 0 -3px #030405,0 4px 12px #0009;
+  padding-top: 16px; padding-bottom: 16px;
+}
+.skin-carbon .deck-title h1 { font-style: normal; font-weight: 500; color: #f1f4f7; text-shadow: 1px 2px #000; }
+.skin-carbon .deck-title small { color: #a7afb5; }
+.skin-carbon .signal-route { border-color: #080909; background: #050a0e; box-shadow: inset 0 -2px #3d8cbc; }
+.skin-carbon #connection { border-color: #494c4e; color: #afb9c0; background: linear-gradient(#17191a,#303233); border-radius: 0; }
+.skin-carbon fieldset,.skin-carbon .calibration,.skin-carbon .diagnostics-panel {
+  border-radius: 1px;
+  border-color: #636567 #070809 #070809 #646769;
+  background: linear-gradient(#484a4c 0,#252728 16px,#323434 32px,#292b2c);
+  box-shadow: inset 0 1px #8a8c8e,inset 0 -3px #111213,0 3px 8px #0009;
+}
+.skin-carbon legend { background: linear-gradient(#090a0b,#26292b); border-color: #010202; border-radius: 0; box-shadow: 0 1px #62696f; }
+.skin-carbon .signal-chain fieldset { background: linear-gradient(#181a1b,#353738 26px,#292b2c); }
+.skin-carbon .signal-chain fieldset,.skin-carbon .input-stage,.skin-carbon .output-stage { border-top-color: #52585c; }
+.skin-carbon label { color: #d8d8d8; }
+.skin-carbon .note { color: #b0b6bc; }
+.skin-carbon .graph { border-color: #020607; border-radius: 0; box-shadow: 0 1px #59616a,inset 0 2px #000; }
+.skin-carbon .graph rect { fill: #050c12; }
+.skin-carbon .graph path[stroke="#e1e6e8"] { stroke: #163448; }
+.skin-carbon .graph path[stroke="#667780"] { stroke: #b7cbd9; }
+.skin-carbon .graph text { fill: #7fa2bd; }
+.skin-carbon .legend { color: #b3c2cc; }
+.skin-carbon .legend .eq-only { border-color: #b7cbd9; }
+.skin-carbon select { border-color: #050607; border-bottom-color: #687077; color: #55b7ee; background: #071018; border-radius: 1px; }
+.skin-carbon button {
+  border-color: #777d81 #070808 #040505 #63696d;
+  border-radius: 1px;
+  color: #49aff2;
+  background: linear-gradient(#4b5054,#111619 42%,#080d10 50%,#222a2f 54%,#303c44);
+  box-shadow: inset 0 1px #9ba5ac66,inset 0 -2px #070b0e,0 1px #000;
+  text-shadow: 0 0 5px #339dec44;
+  text-transform: uppercase;
+}
+.skin-carbon #apply { background: linear-gradient(#547e94,#1b3c50 45%,#092032 50%,#163c56); border-color: #83b5d0 #07131b #030c13; color: #8ed5ff; }
+.skin-carbon input[type=range]::-webkit-slider-runnable-track {
+  height: 7px; background: repeating-linear-gradient(90deg,#999da1 0,#999da1 1px,#171a1c 1px,#171a1c 8px); border-color: #030405 #030405 #747a7f;
+}
+.skin-carbon input[type=range]::-webkit-slider-thumb {
+  height: 26px; margin-top: -11px; border-radius: 0; border-color: #a2a7ab #171a1c #040607 #5a6267;
+  background: linear-gradient(90deg,#111416,#4c555b 25%,#b9c5cd 40%,#dce2e7 46%,#070b0e 50%,#566770 58%,#1b242a 75%,#10171c);
+}
+.skin-carbon input[type=range]::-moz-range-thumb { border-radius: 0; background: linear-gradient(90deg,#1b242a,#c0d0db,#16232c); }
+.skin-carbon .calibration h2 { border-bottom-color: #0b1013; text-shadow: 0 1px #000; }
+.skin-carbon .calibration-readings { border: 2px solid #030608; border-radius: 4px 4px 16px 4px; background: linear-gradient(165deg,#0b1c29,#040c12); box-shadow: inset 0 1px 8px #000,0 1px #747b80; color: #7199b8; }
+.skin-carbon .readout { text-shadow: 0 0 8px #0b92ee33; }
+.skin-carbon .meter-track { background: #03090e; border-color: #010406 #4d5963 #626a70 #010406; }
+.skin-carbon .meter-fill { background: linear-gradient(90deg,#2597d3 0%,#45baff 75%,#b9def5 90%,#ff9c6b 98%); }
+.skin-carbon .meter-track::after { background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#02080e calc(2% - 2px),#02080e 2%); }
+.skin-carbon .actions { border-color: #5d6367; }
+.skin-carbon th { background: #282c2e; }
+.skin-carbon td { background: #061019; }
+.skin-carbon .page-footer { color: #8297a7; }

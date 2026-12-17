@@ -1,0 +1,95 @@
+/* Prata classica: aluminio claro, botoes cromados e mostradores azul profundo. */
+body.retro.skin-silver {
+  color-scheme: light;
+  --cyan: #c3edff; --blue: #1d4773; --orange: #154f92;
+  color: #263747;
+  background: radial-gradient(ellipse at 50% 0,#d9e1ea,#8e9aa8 58%,#667482);
+}
+.skin-silver .deck-title {
+  padding-top: 17px; padding-bottom: 17px;
+  background: linear-gradient(#f8faff 0,#9faec1 5%,#ebf0f6 9%,#cbd4df 48%,#adbacb 51%,#edf3fa 98%,#8f9eb1);
+  border-color: #f9fcff #4e5b6d #405168 #e8eff7;
+  border-radius: 15px 15px 3px 3px;
+  box-shadow: inset 0 1px #fff,inset 0 -3px #8394aa,0 4px 13px #24334966;
+}
+.skin-silver .deck-title h1 { color: #263f60; font-style: normal; font-weight: 600; text-shadow: 0 1px #fff; letter-spacing: .01em; }
+.skin-silver .deck-title h1 span { color: #2778ba; }
+.skin-silver .deck-title small { color: #536780; text-shadow: 0 1px #fff; }
+.skin-silver .skin-picker { color: #314d70; }
+.skin-silver .skin-picker select { background: linear-gradient(#fff,#dce7f5); color: #1e426c; border-color: #7188a5; box-shadow: inset 0 1px #fff; }
+.skin-silver .signal-route { color: #c3e7ff; border-color: #334d71; background: linear-gradient(#3d5e89,#12385f); box-shadow: inset 0 2px 4px #08233e,inset 0 -1px #7fa4d5; }
+.skin-silver .signal-route span { color: #fff; }
+.skin-silver #connection { color: #314e6e; background: linear-gradient(#e4ebf3,#bdcada); border-color: #6d7f97; box-shadow: inset 0 -1px #f7faff; }
+.skin-silver #connection::before { color: #1a72a5; }
+.skin-silver fieldset,.skin-silver .calibration,.skin-silver .diagnostics-panel {
+  border-color: #f7fbff #778a9e #586e86 #eaf0f7;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#edf1f6,#cbd5e1 55%,#e9eef4);
+  box-shadow: inset 0 1px #fff,inset 0 -2px #b4c0cf,0 3px 8px #34496055;
+}
+.skin-silver legend { color: #244b76; background: linear-gradient(#f9fcff,#bdcce0); border-color: #91a7be; border-radius: 8px; text-shadow: 0 1px #fff; box-shadow: 0 1px #f5faff; }
+.skin-silver .signal-chain fieldset { background: linear-gradient(100deg,#edf2f8,#c9d5e4); border-top-color: #88a2c0; }
+.skin-silver .signal-chain fieldset:nth-child(2),.skin-silver .input-stage,.skin-silver .output-stage { border-top-color: #5e85b3; }
+.skin-silver label { color: #253d58; }
+.skin-silver output { color: #15558c; }
+.skin-silver .note { color: #495e76; }
+.skin-silver select { color: #143d6b; background: #f4f8fd; border-color: #8ba2bc; box-shadow: inset 0 2px 4px #69809b33,0 1px #fff; border-radius: 6px; }
+.skin-silver #mode { color: #164980; }
+.skin-silver button {
+  color: #2a4d79; text-shadow: 0 1px #fff;
+  border-color: #f8fcff #697f99 #536b89 #f5f9ff;
+  border-radius: 16px;
+  background: linear-gradient(#fff,#dce5ef 45%,#acbfd5 50%,#cddbed 64%,#f9fcff);
+  box-shadow: inset 0 1px #fff,inset 0 -1px #6d85a0,0 2px 3px #3c536b33;
+}
+.skin-silver button:hover:not(:disabled) { color: #0e3864; border-color: #3b7cbc; }
+.skin-silver button:disabled { color: #687c94; opacity: .7; }
+.skin-silver #apply { color: #f5faff; text-shadow: 0 1px #183a64; background: linear-gradient(#94bce5,#497db9 48%,#24558f 51%,#608fca); border-color: #c4e0ff #294f7f #183755; }
+.skin-silver input[type=range]::-webkit-slider-runnable-track {
+  height: 8px; border: 1px solid #7085a0; border-bottom-color: #f6faff;
+  background: linear-gradient(#344e71,#6e8db4); box-shadow: inset 0 2px 3px #122c4a77,0 1px #fff;
+}
+.skin-silver input[type=range]::-webkit-slider-thumb {
+  height: 22px; margin-top: -8px; border-color: #fff #556e8e #536886 #edf5ff; border-radius: 8px;
+  background: linear-gradient(#fff,#e1e9f2 34%,#a1b4cd 49%,#7192bd 53%,#f5faff 94%);
+  box-shadow: inset 0 1px #fff,0 1px 3px #182c4777;
+}
+.skin-silver input[type=range]::-moz-range-track { background: #496b97; border-color: #7892ae; }
+.skin-silver input[type=range]::-moz-range-thumb { border-radius: 8px; border-color: #fff #697e96 #586f88; background: linear-gradient(#fff,#c7d8ec,#819ec3,#f1f7ff); }
+.skin-silver :focus-visible { outline-color: #1b64a4; }
+.skin-silver .graph { border-color: #3b597d #f4faff #f4faff #3b597d; border-width: 2px; border-radius: 9px; background: #103865; box-shadow: inset 0 2px 6px #020c1a88; }
+.skin-silver .graph rect { fill: #103865; }
+.skin-silver .graph text { fill: #c1dff8; }
+.skin-silver .graph path[stroke="#e1e6e8"] { stroke: #29537f; }
+.skin-silver .graph path[stroke="#89959c"] { stroke: #6f97bd; }
+.skin-silver .graph path[stroke="#667780"] { stroke: #7daae9; }
+.skin-silver .graph path[stroke="#076b75"],.skin-silver .graph path[stroke="#7d4720"] { stroke: #d7f2ff; }
+.skin-silver .legend { color: #355274; }
+.skin-silver .legend span,.skin-silver .legend .post { border-color: #2a6397; }
+.skin-silver .legend .eq-only { border-color: #698bb0; }
+.skin-silver .calibration h2 { color: #2d4f75; border-color: #a4b5ca; text-shadow: 0 1px #fff; }
+.skin-silver .calibration h2 small { color: #4d6581; }
+.skin-silver .calibration-readings {
+  color: #d8eaff;
+  background: radial-gradient(ellipse at 70% 0,#486e9f,#143b68 55%,#082543);
+  border: 2px solid #536c8b; border-bottom-color: #faffff; border-right-color: #faffff; border-radius: 15px;
+  box-shadow: inset 0 3px 8px #04162f99,0 1px #8097b1;
+}
+.skin-silver .calibration-readings .readout,.skin-silver #inputHeld { color: #e2f5ff; text-shadow: 0 0 7px #a1c4ff55; }
+.skin-silver .calibration-readings .note { color: #c2d8f1; }
+.skin-silver .meter-track { border-color: #4f729a #f8fcff #f8fcff #4f729a; border-radius: 5px; background: #1b3d66; }
+.skin-silver .meter-fill { background: linear-gradient(90deg,#6cabe2 0%,#afd8ff 75%,#f1e0a6 90%,#ef9168 98%); }
+.skin-silver .meter-track::after { background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#173b65 calc(2% - 2px),#173b65 2%); }
+.skin-silver .meter-labels { color: #35577b; }
+.skin-silver .input-notice { color: #224f7c; }
+.skin-silver .calibration[data-level="1"] .input-notice { color: #825011; }
+.skin-silver .calibration[data-level="2"] .input-notice { color: #a13518; }
+.skin-silver #applyStatus { color: #1f5080; }
+.skin-silver #retentionStatus { color: #3d5876; }
+.skin-silver .actions { border-color: #9bafc6; }
+.skin-silver .diagnostics-panel summary { color: #2c517d; }
+.skin-silver .diagnostics-panel summary span { color: #4a6582; }
+.skin-silver th,.skin-silver td { border-color: #95aac1; }
+.skin-silver th { background: #d3deeb; color: #2b4562; }
+.skin-silver td { background: #f0f6fd; color: #1e4d7a; }
+.skin-silver .page-footer { color: #273f59; }

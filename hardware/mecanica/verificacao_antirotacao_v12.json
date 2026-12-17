@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "ports": [
+    {
+      "port": "P10_E",
+      "measured_diameter_mm": 8.8,
+      "measured_across_flats_mm": 7.9,
+      "hole_diameter_mm": 9.100000000000001,
+      "hole_across_flats_mm": 8.200000000000001,
+      "total_clearance_mm": 0.3,
+      "panel_thickness_mm": 2,
+      "aligned_collision_mm3": 0.0,
+      "rotated_90_collision_mm3": 2.567863784104702,
+      "ok": true,
+      "clear_profile_collision_mm3": 0.0
+    },
+    {
+      "port": "P10_D",
+      "measured_diameter_mm": 8.8,
+      "measured_across_flats_mm": 7.9,
+      "hole_diameter_mm": 9.100000000000001,
+      "hole_across_flats_mm": 8.200000000000001,
+      "total_clearance_mm": 0.3,
+      "panel_thickness_mm": 2,
+      "aligned_collision_mm3": 0.0,
+      "rotated_90_collision_mm3": 2.567863784104702,
+      "ok": true,
+      "clear_profile_collision_mm3": 0.0
+    },
+    {
+      "port": "P4",
+      "measured_diameter_mm": 7.6,
+      "measured_across_flats_mm": 6.7,
+      "hole_diameter_mm": 7.8999999999999995,
+      "hole_across_flats_mm": 7.0,
+      "total_clearance_mm": 0.3,
+      "panel_thickness_mm": 2,
+      "aligned_collision_mm3": 0.0,
+      "rotated_90_collision_mm3": 2.383042642279179,
+      "ok": true,
+      "clear_profile_collision_mm3": 0.0
+    }
+  ],
+  "orientation": "Planos paralelos a Z: largura entre planos em Y nos P10 e em X no P4",
+  "coupon": "Entalhe no canto esquerdo da base mais proximo de voce. Da esquerda para direita: P4 folga0.2; P4 folga0.3; P10 folga0.2; P10 folga0.3. Parede de2mm impressa de pe."
+}

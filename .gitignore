@@ -1,0 +1,12 @@
+# Saídas de compilação e arquivos locais
+/pedal_dsp/build*/
+/pedal_dsp/managed_components/
+/pedal_dsp/sdkconfig.old
+/pedal_dsp/.vscode/
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+*.pdsbak
+*.pdsprj.*.workspace
+*.sc.lock

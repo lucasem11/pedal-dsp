@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedal DSP</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.45 sans-serif; color: #24343b; background: #f5f6f4; max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+  h1 { margin-bottom: 0; }
+  label { display: block; margin: 12px 0 6px; }
+  select, button { font: inherit; padding: 9px 12px; border: 1px solid #aab5b8; border-radius: 5px; background: white; max-width: 100%; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  input[type=range] { width: 100%; margin: 10px 0; height: 28px; touch-action: pan-y pinch-zoom; accent-color: #146c72; }
+  fieldset { min-width: 0; margin: 16px 0; border: 1px solid #c5ced0; border-radius: 8px; padding: 16px; background: #fff; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .signal-chain { display: grid; grid-template-columns: 1fr .9fr 1fr; gap: 16px; align-items: start; }
+  .signal-chain fieldset { margin: 4px 0 16px; padding: 12px; }
+  .input-stage { border-top: 3px solid #076b75; }
+  .output-stage { border-top: 3px solid #7d4720; }
+  .graph { width: 100%; display: block; background: #fafbfc; border: 1px solid #dce2e4; border-radius: 4px; }
+  .graph text { font: 15px sans-serif; fill: #465963; }
+  .legend { font-size: .8em; margin: 4px 0 16px; }
+  .legend span { display: inline-block; width: 20px; margin-right: 4px; border-top: 3px solid #076b75; vertical-align: middle; }
+  .legend .post { border-color: #7d4720; }
+  .legend .eq-only { border-top: 2px dashed #667780; margin-left: 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  #apply { background: #146c72; color: white; border-color: #146c72; }
+  #retentionStatus { font-size: .9em; }
+  output { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 880px) { .signal-chain { grid-template-columns: 1fr; } body { margin: 16px auto; } }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #aaa; padding: 5px 8px; text-align: left; }
+  th { width: 55%; }
+  .note { color: #444; font-size: .9em; }
+  .error { color: #a00; }
+  .deck-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .deck-title h1 { margin: 0; }
+  .deck-title small { display: block; font: 12px monospace; letter-spacing: .15em; }
+  .skin-picker { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .skin-picker label { margin: 0; }
+  .skin-picker select { font-size: 12px; padding: 6px; width: auto; }
+  .calibration { border: 1px solid #c5ced0; border-radius: 8px; padding: 18px; background: #fff; margin: 20px 0; }
+  .calibration h2 { margin: 0 0 12px; font-size: 1.1em; }
+  .calibration-readings { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px 0; }
+  .readout { display: block; font: 24px monospace; margin: 5px 0; }
+  .meter-track { height: 24px; background: #dce4e6; position: relative; overflow: hidden; border: 1px solid #89959c; }
+  .meter-fill { height: 100%; width: 100%; clip-path: inset(0 100% 0 0); background: linear-gradient(90deg,#137e83 0%,#137e83 70%,#d18a20 90%,#dd491c 98%); transition: clip-path .15s; }
+  .meter-track::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#ffffff80 calc(2% - 2px),#ffffff80 2%); }
+  .meter-labels { display: flex; justify-content: space-between; font: 11px monospace; margin-top: 4px; }
+  .input-notice { font-weight: bold; margin: 12px 0 4px; }
+  .calibration[data-level="1"] { border-color: #a35d00; }
+  .calibration[data-level="2"] { border-color: #c33b15; }
+  .calibration[data-level="1"] .input-notice { color: #925000; }
+  .calibration[data-level="2"] .input-notice { color: #b52709; }
+  .calibration-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .calibration .note { margin-bottom: 0; }
+  @media (max-width: 450px) { .deck-title { align-items: start; } .deck-title h1 { font-size: 26px; } .readout { font-size: 20px; } }
+  [hidden] { display: none; }
+</style>
+<link rel="stylesheet" href="/skin.css">
+<link rel="stylesheet" href="/skin-carbon.css">
+<link rel="stylesheet" href="/skin-silver.css">
+</head>
+<body class="retro">
+<header class="deck-title">
+  <h1>Pedal <span>DSP</span><small>LABORATÓRIO DE DISTORÇÃO</small></h1>
+  <div class="skin-picker"><label for="skinSelect">Skin</label><select id="skinSelect">
+    <option value="retro">Retrô azul e laranja</option>
+    <option value="carbon">Carbono azul</option>
+    <option value="silver">Prata clássica</option>
+    <option value="simple">Simples</option>
+  </select></div>
+</header>
+<p class="signal-route">01 ENTRADA <span>→</span> 02 DISTORÇÃO <span>→</span> 03 SAÍDA</p>
+<p id="connection" role="status">Conectando ao pedal…</p>
+<section id="calibration" class="calibration" data-level="0" aria-labelledby="calibrationTitle">
+  <h2 id="calibrationTitle">Calibração do ganho de entrada <small>ADC / antes dos efeitos</small></h2>
+  <div class="calibration-readings">
+    <div><span>Pico recente</span><output id="inputPeak" class="readout">—</output><span id="inputDb" class="note">Aguardando leitura</span></div>
+    <div><span>Maior pico desde zerar</span><output id="inputHeld" class="readout">—</output><span id="inputHeadroom" class="note">Aguardando leitura</span></div>
+  </div>
+  <div class="meter-track" role="img" id="inputMeter" aria-label="Pico de entrada do ADC"><div class="meter-fill" id="inputMeterFill"></div></div>
+  <div class="meter-labels"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100% FS</span></div>
+  <p id="inputNotice" class="input-notice" role="status">Aguardando diagnóstico…</p>
+  <div class="calibration-tools"><span id="inputHold" class="note">Aviso retido por 10 s após um pico alto.</span><button type="button" id="resetInput" disabled>Zerar aviso e pico</button></div>
+  <p class="note">Toque forte para calibrar. Aviso em 90% e destaque em 98% da escala do ADC, antes do ganho digital de 50%. O medidor usa o resumo de picos; não é um VU instantâneo. Recorte nos diodos ou no amplificador pode ocorrer abaixo dessa escala e deve ser conferido no osciloscópio.</p>
+</section>
+<form id="controls">
+  <fieldset id="formFields" disabled>
+    <legend>Controle do efeito</legend>
+    <label for="mode">Modo</label>
+    <select id="mode" name="modo">
+      <option value="0">Bypass</option>
+      <option value="1">Hard clipping original</option>
+      <option value="2">Hard clipping com ganho</option>
+      <option value="3">Personalizado — laboratório de distorção</option>
+    </select>
+    <p id="bypassHint">Reproduz a entrada com ganho fixo de 50%, sem compensação do ADC.</p>
+    <div id="hardSettings" hidden>
+      <label for="threshold">Limite de corte: <output id="thresholdValue" for="threshold">10,0%</output> da escala</label>
+      <input id="threshold" name="limiar_permil" type="range" min="1" max="1000" step="1" value="100">
+      <p id="originalHint" class="note">O modo original corta os picos sem amplificar depois. Valores menores também reduzem a amplitude.</p>
+      <div id="gainSettings" hidden>
+        <label for="outputLevel">Nível máximo de saída: <output id="outputValue" for="outputLevel">80,0%</output> FS</label>
+        <input id="outputLevel" name="nivel_saida_permil" type="range" min="0" max="800" step="1" value="800">
+        <p id="gainPreview" class="note"></p>
+        <p class="note">O ganho acompanha o corte, sem seguir o pico de cada nota. O teto de 80% deixa margem no DAC. Cortes baixos aumentam bastante o volume e o ruído capturado.</p>
+      </div>
+      <p class="note">O corte usa a escala digital completa de 24 bits, após o ganho fixo de entrada de 50%. Comece comparando os modos em 10% de corte.</p>
+    </div>
+    <div id="customSettings" hidden>
+      <p class="note">Este modo usa controles próprios. Os ajustes dos modelos aprovados são conservados ao trocar de modo.</p>
+      <p id="graphStatus" class="note"></p>
+      <div class="signal-chain">
+      <fieldset class="input-stage">
+      <legend>1 · Antes da distorção</legend>
+      <svg id="inputGraph" class="graph" role="img" aria-label="Resposta do EQ e corte de graves de entrada"></svg>
+      <p class="legend"><span></span>EQ + corte de graves <span class="eq-only"></span>Só EQ</p>
+      <label for="aperto_hz">Corte de graves / aperto: <output id="aperto_hzValue">80 Hz</output></label>
+      <input id="aperto_hz" type="range" min="20" max="500" step="10" value="80">
+      <p class="note">Remove o extremo grave. Continua independente do EQ abaixo.</p>
+      <label for="entrada_graves_db">Graves — 120 Hz: <output id="entrada_graves_dbValue">0 dB</output></label>
+      <input id="entrada_graves_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="entrada_medios_db">Médios — 800 Hz: <output id="entrada_medios_dbValue">0 dB</output></label>
+      <input id="entrada_medios_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="entrada_agudos_db">Agudos — 2,5 kHz: <output id="entrada_agudos_dbValue">0 dB</output></label>
+      <input id="entrada_agudos_db" type="range" min="-12" max="12" step="1" value="0">
+      <p class="note">Molda quais frequências excitam mais a distorção. Em 0 dB, o novo EQ não altera o sinal.</p>
+      </fieldset>
+      <fieldset>
+      <legend>2 · Distorção</legend>
+      <label for="drive_db">Drive: <output id="drive_dbValue">30 dB</output></label>
+      <input id="drive_db" type="range" min="0" max="80" step="1" value="30">
+      <p class="note">Mais Drive aumenta a saturação. +6 dB ≈ 2×; +60 dB ≈ 1000×; +80 dB ≈ 10000×. Também aumenta a presença do ruído capturado.</p>
+      <label for="curva">Curva de saturação</label>
+      <select id="curva"><option value="0">Suave / arredondada</option><option value="1">Dura / recorte abrupto</option></select>
+      <p class="note">Com Drive muito alto, as duas curvas ficam parecidas. Para comparar, reduza o Drive até a onda começar a cortar.</p>
+      <label for="estagios">Estágios de saturação</label>
+      <select id="estagios"><option value="1" selected>Um estágio</option><option value="2">Dois estágios em sequência</option></select>
+      <label for="assimetria">Assimetria: <output id="assimetriaValue">0%</output></label>
+      <input id="assimetria" type="range" min="0" max="100" step="1" value="0">
+      <p class="note">Muda o tratamento das metades positiva e negativa da onda.</p>
+      <label for="gate_db">Gate de ruído: <output id="gate_dbValue">Desligado</output></label>
+      <input id="gate_db" type="range" min="-90" max="-20" step="1" value="-90">
+      <p class="note">Silencia entre notas abaixo do limiar. Detector na entrada, atuação no final da cadeia. Comece desligado; um limiar alto pode cortar notas fracas.</p>
+      </fieldset>
+      <fieldset class="output-stage">
+      <legend>3 · Depois da distorção</legend>
+      <svg id="outputGraph" class="graph" role="img" aria-label="Resposta do EQ e filtro de brilho de saída"></svg>
+      <p class="legend"><span class="post"></span>EQ + brilho <span class="eq-only"></span>Só EQ</p>
+      <label for="graves_db">Graves — 150 Hz: <output id="graves_dbValue">0 dB</output></label>
+      <input id="graves_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="medios_db">Médios — 900 Hz: <output id="medios_dbValue">0 dB</output></label>
+      <input id="medios_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="agudos_db">Agudos — 3 kHz: <output id="agudos_dbValue">0 dB</output></label>
+      <input id="agudos_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="brilho_hz">Brilho — corte de agudos: <output id="brilho_hzValue">6000 Hz</output></label>
+      <input id="brilho_hz" type="range" min="1500" max="9000" step="100" value="6000">
+      <p class="note">Molda o som já distorcido, incluindo os harmônicos criados pelo recorte.</p>
+      <label for="mistura">Mistura de efeito: <output id="misturaValue">100%</output></label>
+      <input id="mistura" type="range" min="0" max="100" step="1" value="100">
+      <label for="volume_db">Volume de saída: <output id="volume_dbValue">-12 dB</output></label>
+      <input id="volume_db" type="range" min="-40" max="0" step="1" value="-12">
+      <p class="note">0 dB não atenua o volume. A saída tem proteção em 80% FS. Se o contador de limites crescer muito, reduza o volume ou a equalização. Mistura em 0% ainda passa pelo volume e gate deste modo.</p>
+      </fieldset>
+      </div>
+      <p class="note">Curvas de ganho × frequência dos filtros de cada seção, de 20 Hz a 20 kHz. Não incluem Drive, distorção, mistura, volume, compensação do ADC ou circuito analógico. A distorção cria harmônicos e não pode ser resumida por uma curva de EQ.</p>
+      <button type="button" id="resetCustom">Restaurar ajustes do Personalizado</button>
+    </div>
+    <div class="actions">
+      <button type="submit" id="apply">Aplicar</button>
+      <button type="button" id="saveSettings" disabled>Salvar para a próxima vez</button>
+    </div>
+    <p id="applyStatus" role="status">Escolha o modo e clique em Aplicar.</p>
+    <p id="retentionStatus" role="status"></p>
+    <p class="note">Aplicar permite experimentar. Salvar guarda o modo e todos os ajustes aplicados para recuperar ao ligar; há uma breve pausa no áudio durante a gravação. No celular, arraste os controles na horizontal para ajustar; na vertical, a página rola.</p>
+  </fieldset>
+</form>
+
+<details id="diagnosticsPanel" class="diagnostics-panel">
+<summary>Diagnóstico do sistema <span>RX / TX / DSP / MEMÓRIA</span></summary>
+<p class="note">Resumo atualizado a cada 2 segundos, sem transmitir amostras de áudio.</p>
+<table>
+  <tbody>
+    <tr><th scope="row">Firmware / áudio</th><td id="audioState">—</td></tr>
+    <tr><th scope="row">Modo aplicado</th><td id="appliedMode">—</td></tr>
+    <tr><th scope="row">Ganho / patamar configurados</th><td id="appliedGain">—</td></tr>
+    <tr><th scope="row">Entrada RX / saída TX</th><td id="rates">—</td></tr>
+    <tr><th scope="row">DMA transmitido</th><td id="dma">—</td></tr>
+    <tr><th scope="row">Pico de entrada RX (antes do ganho de 50%)</th><td id="rxPeak">—</td></tr>
+    <tr><th scope="row">Pico de saída (após o efeito)</th><td id="txPeak">—</td></tr>
+    <tr><th scope="row">Falhas RX / TX (total)</th><td id="errors">—</td></tr>
+    <tr><th scope="row">Overflow da fila TX (total)</th><td id="overflow">—</td></tr>
+    <tr><th scope="row">Tratamento da entrada ADC</th><td id="inputStage">—</td></tr>
+    <tr><th scope="row">Amostras cortadas pelo efeito (total)</th><td id="effectCuts">—</td></tr>
+    <tr><th scope="row">Limites de saída do Personalizado (total)</th><td id="customLimits">—</td></tr>
+    <tr><th scope="row">Processamento máximo por bloco (janela)</th><td id="dspTime">—</td></tr>
+    <tr><th scope="row">Processamento médio por bloco (janela)</th><td id="dspAverage">—</td></tr>
+    <tr><th scope="row">Blocos acima do tempo disponível (total)</th><td id="slowBlocks">—</td></tr>
+    <tr><th scope="row">Memória livre / mínima</th><td id="heap">—</td></tr>
+    <tr><th scope="row">Tempo ligado</th><td id="uptime">—</td></tr>
+  </tbody>
+</table>
+<p class="note">Picos da última janela de aproximadamente 1 segundo. Em Bypass, o pico TX deve ficar próximo da metade do pico RX. Cortes do efeito são esperados na distorção. Esta versão usa o módulo ADC com os dois cerâmicos do antigo filtro LIN/RIN removidos.</p>
+</details>
+<footer class="page-footer">PEDAL DSP <span>48 kHz · PCM24 · Wi-Fi local</span></footer>
+<noscript>Ative o JavaScript do navegador para controlar o pedal.</noscript>
+<script src="/eq.js"></script>
+<script src="/sliders.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const mode = $('mode'), threshold = $('threshold'), outputLevel = $('outputLevel'), fields = $('formFields');
+let loaded = false, dirty = false, saving = false, revision = 0;
+let storageAvailable = false, configSaved = false;
+const number = n => Number(n).toLocaleString('pt-BR');
+const modeName = n => ['Bypass', 'Hard clipping original', 'Hard clipping com ganho', 'Personalizado'][n] ?? 'Modo desconhecido';
+const customDefaults = {drive_db: 30, curva: 0, estagios: 1, assimetria: 0,
+  aperto_hz: 80, graves_db: 0, medios_db: 0, agudos_db: 0,
+  brilho_hz: 6000, gate_db: -90, mistura: 100, volume_db: -12,
+  entrada_graves_db: 0, entrada_medios_db: 0, entrada_agudos_db: 0};
+const customKeys = Object.keys(customDefaults);
+const decimal = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
+const peak = n => (100 * n / 8388608).toFixed(2).replace('.', ',') + '% FS (' + number(n) + ')';
+
+function storageState() {
+  $('saveSettings').disabled = !loaded || dirty || saving || !storageAvailable || configSaved;
+  $('resetInput').disabled = !loaded || saving;
+  $('retentionStatus').textContent = !storageAvailable ? 'Salvamento indisponível.' : dirty ?
+    'Aplique as alterações antes de salvar.' : configSaved ?
+    'Modo e ajustes aplicados estão salvos para a próxima vez.' :
+    'Ajustes aplicados ainda não foram salvos para a próxima vez.';
+}
+
+function setSkin(value) {
+  const skin = ['retro', 'carbon', 'silver', 'simple'].includes(value) ? value : 'retro';
+  document.body.classList.toggle('retro', skin !== 'simple');
+  document.body.classList.toggle('skin-carbon', skin === 'carbon');
+  document.body.classList.toggle('skin-silver', skin === 'silver');
+  $('skinSelect').value = skin;
+}
+try { setSkin(localStorage.getItem('pedal-skin')); } catch (_) { setSkin('retro'); }
+$('skinSelect').addEventListener('change', () => {
+  setSkin($('skinSelect').value);
+  try { localStorage.setItem('pedal-skin', $('skinSelect').value); } catch (_) {}
+});
+
+function renderInput(data) {
+  const raw = Math.max(0, Math.min(8388608, Number(data.pico_rx_pcm24) || 0));
+  const held = Math.max(0, Math.min(8388608, Number(data.entrada_pico_retido) || 0));
+  const level = Number(data.entrada_alerta) || 0;
+  const db = value => value > 0 ? decimal(20*Math.log10(value/8388608)) + ' dBFS' : '−∞ dBFS';
+  $('inputPeak').textContent = decimal(100*raw/8388608) + '%';
+  $('inputDb').textContent = db(raw) + ' · janela de ~1 s';
+  $('inputHeld').textContent = decimal(100*held/8388608) + '%';
+  $('inputHeadroom').textContent = held > 0 ? decimal(-20*Math.log10(held/8388608)) + ' dB de margem no maior pico' : 'Sem picos registrados';
+  $('inputMeterFill').style.clipPath = 'inset(0 '+(100-100*raw/8388608).toFixed(2)+'% 0 0)';
+  $('inputMeter').setAttribute('aria-label', 'Pico de entrada: '+decimal(100*raw/8388608)+'% da escala do ADC');
+  $('calibration').setAttribute('data-level', String(level));
+  $('inputNotice').textContent = level === 2 ? 'PERTO DO LIMITE — reduza o ganho de entrada.' : level === 1 ?
+    'ENTRADA ALTA — reduza o ganho para deixar margem.' : 'NÍVEL COM MARGEM — confira também o circuito analógico.';
+  $('inputHold').textContent = level ? 'Aviso recente · libera em até '+number(data.entrada_alerta_restante_s ?? 10)+' s sem novo pico alto.' : 'Aviso retido por 10 s após um pico alto.';
+}
+
+function showMode() {
+  const hard = mode.value === '1' || mode.value === '2', gained = mode.value === '2';
+  $('hardSettings').hidden = !hard;
+  $('bypassHint').hidden = mode.value !== '0';
+  $('customSettings').hidden = mode.value !== '3';
+  $('gainSettings').hidden = !gained;
+  $('originalHint').hidden = gained;
+  $('thresholdValue').textContent = decimal(Number(threshold.value) / 10) + '%';
+  $('outputValue').textContent = decimal(Number(outputLevel.value) / 10) + '%';
+  $('gainPreview').textContent = 'Normalização: ' + decimal(1000 / Number(threshold.value), 2) +
+    '×. Ganho final com este nível de saída: ' +
+    decimal(Number(outputLevel.value) / Number(threshold.value), 2) + '×.';
+  for (const key of customKeys) {
+    if (key === 'curva' || key === 'estagios') continue;
+    const v = Number($(key).value);
+    const suffix = key.endsWith('_hz') ? ' Hz' : key.endsWith('_db') ? ' dB' : '%';
+    $(key + 'Value').textContent = key === 'gate_db' && v === -90 ? 'Desligado' :
+      String(v) + (key === 'gate_db' ? ' dBFS' : suffix);
+  }
+  const p = Object.fromEntries(customKeys.map(key => [key, Number($(key).value)]));
+  PedalEQ.draw($('inputGraph'), p, true);
+  PedalEQ.draw($('outputGraph'), p, false);
+  $('graphStatus').textContent = dirty ? 'Prévia dos controles — clique em Aplicar para ouvir.' : 'Curvas dos ajustes aplicados.';
+}
+function render(data, updateControls) {
+  renderInput(data);
+  storageAvailable = data.armazenamento_disponivel === true;
+  configSaved = data.config_salva === true;
+  $('connection').textContent = 'Conectado ao pedal.';
+  $('connection').className = '';
+  $('audioState').textContent = data.firmware + ' / ' + (data.audio_ativo ? 'ativo' : 'iniciando ou silenciado');
+  $('appliedMode').textContent = modeName(data.modo) +
+    (data.modo === 1 || data.modo === 2 ? ' — limite ' + (data.limiar_permil / 10).toFixed(1) + '%' : '');
+  $('appliedGain').textContent = data.modo === 2 ?
+    decimal(data.nivel_saida_permil / data.limiar_permil, 2) + '× / ' +
+    decimal(data.nivel_saida_permil / 10) + '% FS' : data.modo === 3 ?
+    'Drive ' + data.personalizado.drive_db + ' dB / volume ' + data.personalizado.volume_db + ' dB' :
+    '1,00× / sem ganho adicional';
+  $('rates').textContent = number(data.entrada_hz) + ' / ' + number(data.saida_hz) + ' quadros/s';
+  $('dma').textContent = number(data.dma_hz) + ' quadros/s';
+  $('rxPeak').textContent = peak(data.pico_rx_pcm24);
+  $('txPeak').textContent = peak(data.pico_tx_pcm24);
+  $('errors').textContent = number(data.falhas_rx) + ' / ' + number(data.falhas_tx);
+  $('overflow').textContent = number(data.fila_tx_overflow);
+  $('inputStage').textContent = data.compensacao_adc_ativa ? 'Compensação ativa' :
+    'Sem compensação / ganho fixo ' + decimal((data.ganho_entrada_permil ?? 500)/10, 0) + '%';
+  $('effectCuts').textContent = number(data.amostras_cortadas);
+  $('customLimits').textContent = number(data.limites_custom ?? 0);
+  $('dspTime').textContent = number(data.dsp_max_us ?? 0) + ' µs (bloco nominal: 1000 µs)';
+  $('dspAverage').textContent = number(data.dsp_media_us ?? 0) + ' µs';
+  $('slowBlocks').textContent = number(data.blocos_lentos ?? 0);
+  $('heap').textContent = (data.heap_livre / 1024).toFixed(1) + ' / ' + (data.heap_minimo / 1024).toFixed(1) + ' KiB';
+  $('uptime').textContent = number(data.uptime_s) + ' s';
+  if (updateControls) {
+    mode.value = String(data.modo);
+    threshold.value = String(data.limiar_permil);
+    outputLevel.value = String(data.nivel_saida_permil ?? 800);
+    for (const key of customKeys) $(key).value = String(data.personalizado?.[key] ?? customDefaults[key]);
+    showMode();
+  }
+  storageState();
+}
+async function request(url, options = {}, timeout = 4000) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), timeout);
+  try {
+    const response = await fetch(url, {...options, cache: 'no-store', signal: abort.signal});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+function edited() {
+  dirty = true;
+  revision++;
+  showMode();
+  $('applyStatus').textContent = 'Alterações pendentes. Clique em Aplicar.';
+  storageState();
+}
+for (const id of ['threshold', 'outputLevel', ...customKeys.filter(key => key !== 'curva' && key !== 'estagios')])
+  PedalSliders.attach($(id), edited);
+mode.addEventListener('change', edited);
+threshold.addEventListener('input', edited);
+outputLevel.addEventListener('input', edited);
+for (const key of customKeys) $(key).addEventListener(key === 'curva' || key === 'estagios' ? 'change' : 'input', edited);
+$('resetCustom').addEventListener('click', () => {
+  for (const key of customKeys) $(key).value = String(customDefaults[key]);
+  edited();
+});
+
+async function refresh() {
+  try {
+    if (!saving && !document.hidden) {
+      const current = revision;
+      const data = await request('/api/status');
+      if (current === revision && !saving) {
+        render(data, !dirty);
+        loaded = true;
+        fields.disabled = false;
+        storageState();
+      }
+    }
+  } catch (_) {
+    $('connection').textContent = 'Sem resposta. Confira a conexão com a rede Pedal-DSP.';
+    $('connection').className = 'error';
+    $('inputNotice').textContent = 'SEM CONEXÃO — última leitura; confira a rede do pedal.';
+    $('resetInput').disabled = true;
+  } finally { setTimeout(refresh, 2000); }
+}
+
+$('controls').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!loaded || saving) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  $('applyStatus').textContent = 'Aplicando…';
+  try {
+    const custom = mode.value === '3';
+    const body = custom ? Object.fromEntries(customKeys.map(key => [key, $(key).value])) :
+      {modo: mode.value, limiar_permil: threshold.value, nivel_saida_permil: outputLevel.value};
+    const data = await request(custom ? '/api/personalizado' : '/api/config', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(body).toString()
+    });
+    dirty = false;
+    render(data, true);
+    $('applyStatus').textContent = 'Configuração aplicada.';
+  } catch (_) {
+    $('applyStatus').textContent = 'Não foi possível confirmar. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+$('saveSettings').addEventListener('click', async () => {
+  if (!loaded || dirty || saving || !storageAvailable || configSaved) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  storageState();
+  $('applyStatus').textContent = 'Salvando — breve pausa no áudio…';
+  try {
+    const data = await request('/api/salvar', {method: 'POST'}, 10000);
+    render(data, true);
+    $('applyStatus').textContent = 'Modo e ajustes salvos.';
+  } catch (_) {
+    $('applyStatus').textContent = 'Não foi possível confirmar o salvamento. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+$('resetInput').addEventListener('click', async () => {
+  if (!loaded || saving) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  storageState();
+  try {
+    const data = await request('/api/entrada/zerar', {method: 'POST'});
+    render(data, false); // Calibracao nao descarta rascunhos dos efeitos.
+  } catch (_) {
+    $('inputNotice').textContent = 'Não foi possível zerar. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+showMode();
+refresh();
+</script>
+</body>
+</html>

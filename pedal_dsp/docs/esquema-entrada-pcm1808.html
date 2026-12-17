@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Circuito Entrada Pcm1808</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Circuito Entrada Pcm1808" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Circuito Entrada Pcm1808&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: var(--border-radius-lg, 12.5px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress {
+  display: flex;
+  height: 6px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 6px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: 16px !important;
+  height: 16px !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;pcm1808-input-schematic&quot;&gt;
+  &lt;style&gt;
+    #pcm1808-input-schematic {
+      color: var(--foreground);
+      font-family: inherit;
+      width: 100%;
+    }
+    #pcm1808-input-schematic h2,
+    #pcm1808-input-schematic h3 {
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    #pcm1808-input-schematic h3 { margin-top: 24px; }
+    #pcm1808-input-schematic .subtitle {
+      color: var(--muted-foreground);
+      margin: 0 0 14px;
+    }
+    #pcm1808-input-schematic .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 8px 0 12px;
+      color: var(--muted-foreground);
+    }
+    #pcm1808-input-schematic .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #pcm1808-input-schematic .swatch {
+      width: 22px;
+      height: 3px;
+      display: inline-block;
+      background: var(--foreground);
+    }
+    #pcm1808-input-schematic .swatch.signal { background: var(--viz-series-1); }
+    #pcm1808-input-schematic .swatch.bias { background: var(--viz-series-3); }
+    #pcm1808-input-schematic .swatch.power { background: var(--viz-series-2); }
+    #pcm1808-input-schematic .sheet {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #pcm1808-input-schematic .wire {
+      fill: none;
+      stroke: var(--foreground);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+    #pcm1808-input-schematic .signal { stroke: var(--viz-series-1); }
+    #pcm1808-input-schematic .bias { stroke: var(--viz-series-3); }
+    #pcm1808-input-schematic .power { stroke: var(--viz-series-2); }
+    #pcm1808-input-schematic .digital { stroke: var(--viz-series-4); }
+    #pcm1808-input-schematic .optional { stroke-dasharray: 6 5; }
+    #pcm1808-input-schematic .node { fill: var(--foreground); }
+    #pcm1808-input-schematic .node.signal-node { fill: var(--viz-series-1); }
+    #pcm1808-input-schematic .node.bias-node { fill: var(--viz-series-3); }
+    #pcm1808-input-schematic .component {
+      fill: var(--background);
+      stroke: var(--foreground);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+    }
+    #pcm1808-input-schematic .block {
+      fill: color-mix(in srgb, var(--card) 70%, transparent);
+      stroke: var(--border);
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+    #pcm1808-input-schematic text {
+      fill: var(--foreground);
+      font-size: 16px;
+    }
+    #pcm1808-input-schematic .small { font-size: 14px; fill: var(--muted-foreground); }
+    #pcm1808-input-schematic .tiny { font-size: 12px; fill: var(--muted-foreground); }
+    #pcm1808-input-schematic .stage { font-size: 15px; font-weight: 500; fill: var(--viz-series-1); }
+    #pcm1808-input-schematic .power-label { fill: var(--viz-series-2); font-weight: 500; }
+    #pcm1808-input-schematic .bias-label { fill: var(--viz-series-3); font-weight: 500; }
+    #pcm1808-input-schematic .digital-label { fill: var(--viz-series-4); font-weight: 500; }
+    #pcm1808-input-schematic .ground path { stroke: var(--foreground); }
+    #pcm1808-input-schematic .notes {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px 20px;
+    }
+    #pcm1808-input-schematic .notes div { color: var(--muted-foreground); }
+    @media (max-width: 520px) {
+      #pcm1808-input-schematic .legend { display: grid; grid-template-columns: 1fr 1fr; }
+      #pcm1808-input-schematic .notes { grid-template-columns: 1fr; }
+    }
+  &lt;/style&gt;
+
+  &lt;h2&gt;Entrada mono de guitarra para PCM1808&lt;/h2&gt;
+  &lt;p class=&quot;subtitle&quot;&gt;Protótipo proposto: alimentação de 9 V, TL072, ganho de 1× a 11× e conversão I2S em 48 kHz.&lt;/p&gt;
+  &lt;div class=&quot;legend&quot; aria-label=&quot;Legenda&quot;&gt;
+    &lt;span&gt;&lt;i class=&quot;swatch signal&quot;&gt;&lt;/i&gt;Sinal analógico&lt;/span&gt;
+    &lt;span&gt;&lt;i class=&quot;swatch bias&quot;&gt;&lt;/i&gt;Referência virtual de 4,5 V&lt;/span&gt;
+    &lt;span&gt;&lt;i class=&quot;swatch power&quot;&gt;&lt;/i&gt;Alimentação&lt;/span&gt;
+    &lt;span&gt;&lt;i class=&quot;swatch&quot;&gt;&lt;/i&gt;Terra comum&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;h3&gt;1. Caminho do sinal&lt;/h3&gt;
+  &lt;svg class=&quot;sheet&quot; viewBox=&quot;0 0 1000 470&quot; role=&quot;img&quot; aria-labelledby=&quot;sig-title sig-desc&quot;&gt;
+    &lt;title id=&quot;sig-title&quot;&gt;Esquema do pré-amplificador mono de guitarra&lt;/title&gt;
+    &lt;desc id=&quot;sig-desc&quot;&gt;Do jack P10 até a entrada LIN do PCM1808, com proteção, filtro de rádio, acoplamento, polarização, TL072, ganho ajustável e filtro passa-baixas.&lt;/desc&gt;
+
+    &lt;text x=&quot;30&quot; y=&quot;32&quot; class=&quot;stage&quot;&gt;JACK E PROTEÇÃO&lt;/text&gt;
+    &lt;text x=&quot;270&quot; y=&quot;32&quot; class=&quot;stage&quot;&gt;IMPEDÂNCIA E SUBSÔNICO&lt;/text&gt;
+    &lt;text x=&quot;500&quot; y=&quot;32&quot; class=&quot;stage&quot;&gt;BUFFER + GANHO&lt;/text&gt;
+    &lt;text x=&quot;750&quot; y=&quot;32&quot; class=&quot;stage&quot;&gt;ACOPLAMENTO + LPF&lt;/text&gt;
+
+    &lt;!-- Jack TS --&gt;
+    &lt;rect x=&quot;28&quot; y=&quot;87&quot; width=&quot;82&quot; height=&quot;118&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;69&quot; y=&quot;112&quot; text-anchor=&quot;middle&quot;&gt;J1 P10 TS&lt;/text&gt;
+    &lt;text x=&quot;69&quot; y=&quot;140&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;TIP&lt;/text&gt;
+    &lt;text x=&quot;69&quot; y=&quot;181&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;SLEEVE&lt;/text&gt;
+    &lt;line x1=&quot;88&quot; y1=&quot;135&quot; x2=&quot;125&quot; y2=&quot;135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;88&quot; y1=&quot;177&quot; x2=&quot;88&quot; y2=&quot;415&quot; class=&quot;wire&quot;/&gt;
+
+    &lt;!-- R series --&gt;
+    &lt;polyline points=&quot;125,135 135,125 145,145 155,125 165,145 175,125 185,145 195,135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;160&quot; y=&quot;104&quot; text-anchor=&quot;middle&quot;&gt;R3 1 kΩ&lt;/text&gt;
+    &lt;text x=&quot;160&quot; y=&quot;164&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;proteção&lt;/text&gt;
+    &lt;line x1=&quot;195&quot; y1=&quot;135&quot; x2=&quot;230&quot; y2=&quot;135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;circle cx=&quot;215&quot; cy=&quot;135&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+
+    &lt;!-- RF capacitor --&gt;
+    &lt;line x1=&quot;215&quot; y1=&quot;135&quot; x2=&quot;215&quot; y2=&quot;205&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;198&quot; y1=&quot;205&quot; x2=&quot;232&quot; y2=&quot;205&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;198&quot; y1=&quot;215&quot; x2=&quot;232&quot; y2=&quot;215&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;215&quot; y1=&quot;215&quot; x2=&quot;215&quot; y2=&quot;415&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;185&quot; y=&quot;250&quot; text-anchor=&quot;middle&quot;&gt;C1&lt;/text&gt;
+    &lt;text x=&quot;185&quot; y=&quot;270&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;220 pF C0G&lt;/text&gt;
+    &lt;text x=&quot;205&quot; y=&quot;293&quot; class=&quot;tiny&quot;&gt;fRF ≈ 723 kHz&lt;/text&gt;
+
+    &lt;!-- Optional TVS --&gt;
+    &lt;line x1=&quot;239&quot; y1=&quot;135&quot; x2=&quot;239&quot; y2=&quot;185&quot; class=&quot;wire optional&quot;/&gt;
+    &lt;path d=&quot;M226 185 L252 185 L239 205 Z&quot; class=&quot;component optional&quot;/&gt;
+    &lt;line x1=&quot;226&quot; y1=&quot;207&quot; x2=&quot;252&quot; y2=&quot;207&quot; class=&quot;wire optional&quot;/&gt;
+    &lt;line x1=&quot;239&quot; y1=&quot;207&quot; x2=&quot;239&quot; y2=&quot;415&quot; class=&quot;wire optional&quot;/&gt;
+    &lt;text x=&quot;257&quot; y=&quot;187&quot; class=&quot;tiny&quot;&gt;D1 TVS bidir.&lt;/text&gt;
+    &lt;text x=&quot;257&quot; y=&quot;204&quot; class=&quot;tiny&quot;&gt;5 V, baixa C (opcional)&lt;/text&gt;
+
+    &lt;!-- Input coupling capacitor --&gt;
+    &lt;line x1=&quot;230&quot; y1=&quot;135&quot; x2=&quot;282&quot; y2=&quot;135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;282&quot; y1=&quot;114&quot; x2=&quot;282&quot; y2=&quot;156&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;294&quot; y1=&quot;114&quot; x2=&quot;294&quot; y2=&quot;156&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;294&quot; y1=&quot;135&quot; x2=&quot;360&quot; y2=&quot;135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;288&quot; y=&quot;91&quot; text-anchor=&quot;middle&quot;&gt;C2 10 nF filme&lt;/text&gt;
+    &lt;text x=&quot;288&quot; y=&quot;179&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;bloqueia DC&lt;/text&gt;
+
+    &lt;!-- 1M bias --&gt;
+    &lt;circle cx=&quot;350&quot; cy=&quot;135&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+    &lt;line x1=&quot;350&quot; y1=&quot;135&quot; x2=&quot;350&quot; y2=&quot;198&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;polyline points=&quot;350,198 340,208 360,220 340,232 360,244 340,256 360,268 350,278&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;350&quot; y1=&quot;278&quot; x2=&quot;350&quot; y2=&quot;322&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;text x=&quot;378&quot; y=&quot;235&quot;&gt;R4 1 MΩ&lt;/text&gt;
+    &lt;text x=&quot;378&quot; y=&quot;256&quot; class=&quot;small&quot;&gt;Zentrada ≈ 1 MΩ&lt;/text&gt;
+    &lt;text x=&quot;378&quot; y=&quot;277&quot; class=&quot;small&quot;&gt;fc ≈ 15,9 Hz&lt;/text&gt;
+    &lt;rect x=&quot;294&quot; y=&quot;312&quot; width=&quot;113&quot; height=&quot;30&quot; rx=&quot;4&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;350&quot; y=&quot;333&quot; text-anchor=&quot;middle&quot; class=&quot;bias-label&quot;&gt;VMID_4V5&lt;/text&gt;
+
+    &lt;!-- TL072B triangle --&gt;
+    &lt;line x1=&quot;360&quot; y1=&quot;135&quot; x2=&quot;500&quot; y2=&quot;135&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;path d=&quot;M500 87 L500 217 L625 152 Z&quot; class=&quot;component&quot;/&gt;
+    &lt;text x=&quot;537&quot; y=&quot;125&quot;&gt;5  +&lt;/text&gt;
+    &lt;text x=&quot;537&quot; y=&quot;193&quot;&gt;6  −&lt;/text&gt;
+    &lt;text x=&quot;578&quot; y=&quot;157&quot; text-anchor=&quot;middle&quot;&gt;U1B&lt;/text&gt;
+    &lt;text x=&quot;578&quot; y=&quot;178&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;TL072&lt;/text&gt;
+    &lt;line x1=&quot;625&quot; y1=&quot;152&quot; x2=&quot;680&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;631&quot; y=&quot;139&quot; class=&quot;small&quot;&gt;7&lt;/text&gt;
+    &lt;circle cx=&quot;660&quot; cy=&quot;152&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+
+    &lt;!-- Feedback gain pot --&gt;
+    &lt;line x1=&quot;500&quot; y1=&quot;184&quot; x2=&quot;472&quot; y2=&quot;184&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;472&quot; y1=&quot;184&quot; x2=&quot;472&quot; y2=&quot;255&quot; class=&quot;wire&quot;/&gt;
+    &lt;polyline points=&quot;472,255 482,265 462,277 482,289 462,301 482,313 462,325 472,335&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;472&quot; y1=&quot;335&quot; x2=&quot;472&quot; y2=&quot;362&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;472&quot; y1=&quot;362&quot; x2=&quot;420&quot; y2=&quot;362&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;rect x=&quot;363&quot; y=&quot;347&quot; width=&quot;111&quot; height=&quot;30&quot; rx=&quot;4&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;418&quot; y=&quot;368&quot; text-anchor=&quot;middle&quot; class=&quot;bias-label&quot;&gt;VMID_4V5&lt;/text&gt;
+    &lt;text x=&quot;493&quot; y=&quot;297&quot;&gt;R5 10 kΩ&lt;/text&gt;
+
+    &lt;line x1=&quot;472&quot; y1=&quot;184&quot; x2=&quot;472&quot; y2=&quot;235&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;472&quot; y1=&quot;235&quot; x2=&quot;610&quot; y2=&quot;235&quot; class=&quot;wire&quot;/&gt;
+    &lt;polyline points=&quot;610,235 620,225 632,245 644,225 656,245 668,225 680,235&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;680&quot; y1=&quot;235&quot; x2=&quot;680&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;654&quot; y1=&quot;208&quot; x2=&quot;642&quot; y2=&quot;230&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;path d=&quot;M638 231 L646 225 L647 234 Z&quot; class=&quot;component&quot;/&gt;
+    &lt;line x1=&quot;654&quot; y1=&quot;208&quot; x2=&quot;680&quot; y2=&quot;208&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;680&quot; y1=&quot;208&quot; x2=&quot;680&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;645&quot; y=&quot;272&quot; text-anchor=&quot;middle&quot;&gt;P1 100 kΩ linear&lt;/text&gt;
+    &lt;text x=&quot;645&quot; y=&quot;292&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;wiper ligado ao lado da saída&lt;/text&gt;
+    &lt;text x=&quot;566&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;Ganho = 1 + P1/R5 → 1× a 11×&lt;/text&gt;
+
+    &lt;!-- Output coupling cap --&gt;
+    &lt;line x1=&quot;680&quot; y1=&quot;152&quot; x2=&quot;720&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;720&quot; y1=&quot;130&quot; x2=&quot;720&quot; y2=&quot;174&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M736 130 Q726 152 736 174&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;728&quot; y=&quot;116&quot; text-anchor=&quot;middle&quot;&gt;C3 4,7 µF&lt;/text&gt;
+    &lt;text x=&quot;710&quot; y=&quot;197&quot; class=&quot;small&quot;&gt;+ para o TL072&lt;/text&gt;
+    &lt;line x1=&quot;736&quot; y1=&quot;152&quot; x2=&quot;782&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;circle cx=&quot;770&quot; cy=&quot;152&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+
+    &lt;!-- Output pulldown --&gt;
+    &lt;line x1=&quot;770&quot; y1=&quot;152&quot; x2=&quot;770&quot; y2=&quot;220&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;polyline points=&quot;770,220 760,230 780,242 760,254 780,266 760,278 780,290 770,300&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;770&quot; y1=&quot;300&quot; x2=&quot;770&quot; y2=&quot;415&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;792&quot; y=&quot;261&quot;&gt;R6 100 kΩ&lt;/text&gt;
+    &lt;text x=&quot;792&quot; y=&quot;281&quot; class=&quot;small&quot;&gt;saída em 0 V DC&lt;/text&gt;
+
+    &lt;!-- LPF --&gt;
+    &lt;line x1=&quot;782&quot; y1=&quot;152&quot; x2=&quot;810&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;polyline points=&quot;810,152 820,142 832,162 844,142 856,162 868,142 880,152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;845&quot; y=&quot;116&quot; text-anchor=&quot;middle&quot;&gt;R7 820 Ω&lt;/text&gt;
+    &lt;line x1=&quot;880&quot; y1=&quot;152&quot; x2=&quot;934&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;circle cx=&quot;901&quot; cy=&quot;152&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+    &lt;line x1=&quot;901&quot; y1=&quot;152&quot; x2=&quot;901&quot; y2=&quot;221&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;line x1=&quot;884&quot; y1=&quot;221&quot; x2=&quot;918&quot; y2=&quot;221&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;884&quot; y1=&quot;231&quot; x2=&quot;918&quot; y2=&quot;231&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;901&quot; y1=&quot;231&quot; x2=&quot;901&quot; y2=&quot;415&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;924&quot; y=&quot;225&quot;&gt;C4 10 nF&lt;/text&gt;
+    &lt;text x=&quot;924&quot; y=&quot;246&quot; class=&quot;small&quot;&gt;fc ≈ 19,4 kHz&lt;/text&gt;
+
+    &lt;!-- PCM input block --&gt;
+    &lt;rect x=&quot;934&quot; y=&quot;89&quot; width=&quot;62&quot; height=&quot;132&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;965&quot; y=&quot;112&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;PCM1808&lt;/text&gt;
+    &lt;text x=&quot;965&quot; y=&quot;137&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;LIN&lt;/text&gt;
+    &lt;line x1=&quot;934&quot; y1=&quot;152&quot; x2=&quot;946&quot; y2=&quot;152&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;965&quot; y=&quot;178&quot; text-anchor=&quot;middle&quot; class=&quot;tiny&quot;&gt;máx.&lt;/text&gt;
+    &lt;text x=&quot;965&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; class=&quot;tiny&quot;&gt;3 Vpp&lt;/text&gt;
+
+    &lt;!-- Ground bus --&gt;
+    &lt;line x1=&quot;42&quot; y1=&quot;415&quot; x2=&quot;950&quot; y2=&quot;415&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;950&quot; y1=&quot;415&quot; x2=&quot;950&quot; y2=&quot;432&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;932&quot; y1=&quot;432&quot; x2=&quot;968&quot; y2=&quot;432&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;938&quot; y1=&quot;440&quot; x2=&quot;962&quot; y2=&quot;440&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;944&quot; y1=&quot;448&quot; x2=&quot;956&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;80&quot; y=&quot;444&quot;&gt;GND analógico comum&lt;/text&gt;
+    &lt;text x=&quot;705&quot; y=&quot;444&quot; class=&quot;small&quot;&gt;Meta: picos normais entre 0,75 e 1,5 Vpp; nunca exceder 3 Vpp no LIN.&lt;/text&gt;
+  &lt;/svg&gt;
+
+  &lt;h3&gt;2. Referência de 4,5 V e alimentação&lt;/h3&gt;
+  &lt;svg class=&quot;sheet&quot; viewBox=&quot;0 0 1000 500&quot; role=&quot;img&quot; aria-labelledby=&quot;pwr-title pwr-desc&quot;&gt;
+    &lt;title id=&quot;pwr-title&quot;&gt;Alimentação de 9 volts, reguladores e referência virtual&lt;/title&gt;
+    &lt;desc id=&quot;pwr-desc&quot;&gt;A fonte de 9 volts alimenta o TL072, um buck de 5 volts para o ESP32 e PCM1808, e um LDO de 3,3 volts para a parte digital do ADC.&lt;/desc&gt;
+
+    &lt;!-- Power input --&gt;
+    &lt;rect x=&quot;28&quot; y=&quot;70&quot; width=&quot;105&quot; height=&quot;85&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;80&quot; y=&quot;97&quot; text-anchor=&quot;middle&quot;&gt;J2&lt;/text&gt;
+    &lt;text x=&quot;80&quot; y=&quot;120&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;Borne +9V/GND&lt;/text&gt;
+    &lt;text x=&quot;80&quot; y=&quot;141&quot; text-anchor=&quot;middle&quot; class=&quot;tiny&quot;&gt;confirmar polaridade&lt;/text&gt;
+    &lt;line x1=&quot;133&quot; y1=&quot;105&quot; x2=&quot;160&quot; y2=&quot;105&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;80&quot; y1=&quot;155&quot; x2=&quot;80&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M160 90 L160 120 L184 105 Z&quot; class=&quot;component&quot;/&gt;
+    &lt;line x1=&quot;190&quot; y1=&quot;90&quot; x2=&quot;190&quot; y2=&quot;120&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;184&quot; y1=&quot;105&quot; x2=&quot;230&quot; y2=&quot;105&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;175&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot;&gt;D2 SS14&lt;/text&gt;
+    &lt;text x=&quot;175&quot; y=&quot;138&quot; text-anchor=&quot;middle&quot; class=&quot;tiny&quot;&gt;proteção reversa&lt;/text&gt;
+    &lt;circle cx=&quot;230&quot; cy=&quot;105&quot; r=&quot;4&quot; class=&quot;node&quot;/&gt;
+    &lt;text x=&quot;230&quot; y=&quot;82&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+9V_PROT&lt;/text&gt;
+
+    &lt;!-- Bulk caps --&gt;
+    &lt;line x1=&quot;230&quot; y1=&quot;105&quot; x2=&quot;230&quot; y2=&quot;165&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;212&quot; y1=&quot;165&quot; x2=&quot;248&quot; y2=&quot;165&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M212 178 Q230 166 248 178&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;230&quot; y1=&quot;178&quot; x2=&quot;280&quot; y2=&quot;178&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;280&quot; y1=&quot;178&quot; x2=&quot;280&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;250&quot; y=&quot;170&quot;&gt;C5 220 µF&lt;/text&gt;
+    &lt;text x=&quot;250&quot; y=&quot;190&quot; class=&quot;small&quot;&gt;+ C6 100 nF&lt;/text&gt;
+
+    &lt;!-- Buck branch --&gt;
+    &lt;line x1=&quot;230&quot; y1=&quot;105&quot; x2=&quot;355&quot; y2=&quot;105&quot; class=&quot;wire power&quot;/&gt;
+    &lt;rect x=&quot;355&quot; y=&quot;62&quot; width=&quot;130&quot; height=&quot;86&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;420&quot; y=&quot;88&quot; text-anchor=&quot;middle&quot;&gt;Módulo buck&lt;/text&gt;
+    &lt;text x=&quot;420&quot; y=&quot;112&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;9 V → 5,0 V&lt;/text&gt;
+    &lt;text x=&quot;420&quot; y=&quot;134&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;≥ 1 A&lt;/text&gt;
+    &lt;line x1=&quot;420&quot; y1=&quot;148&quot; x2=&quot;420&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;430&quot; y=&quot;168&quot; class=&quot;tiny&quot;&gt;IN−/OUT− → GND&lt;/text&gt;
+    &lt;line x1=&quot;485&quot; y1=&quot;105&quot; x2=&quot;580&quot; y2=&quot;105&quot; class=&quot;wire power&quot;/&gt;
+    &lt;circle cx=&quot;535&quot; cy=&quot;105&quot; r=&quot;4&quot; class=&quot;node&quot;/&gt;
+    &lt;text x=&quot;535&quot; y=&quot;82&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+5V_SYS&lt;/text&gt;
+
+    &lt;!-- ESP --&gt;
+    &lt;rect x=&quot;580&quot; y=&quot;61&quot; width=&quot;132&quot; height=&quot;88&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;646&quot; y=&quot;88&quot; text-anchor=&quot;middle&quot;&gt;ESP32 DevKit&lt;/text&gt;
+    &lt;text x=&quot;646&quot; y=&quot;113&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;pino 5V/VIN&lt;/text&gt;
+    &lt;text x=&quot;646&quot; y=&quot;134&quot; text-anchor=&quot;middle&quot; class=&quot;tiny&quot;&gt;não aplicar 9 V&lt;/text&gt;
+    &lt;line x1=&quot;646&quot; y1=&quot;149&quot; x2=&quot;646&quot; y2=&quot;234&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;656&quot; y=&quot;174&quot; class=&quot;tiny&quot;&gt;GND → barramento&lt;/text&gt;
+    &lt;line x1=&quot;646&quot; y1=&quot;234&quot; x2=&quot;660&quot; y2=&quot;234&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M660 234 L660 282 Q660 292 670 292 Q660 292 660 302 L660 448&quot; class=&quot;wire&quot;/&gt;
+
+    &lt;!-- ADC analog filter --&gt;
+    &lt;line x1=&quot;535&quot; y1=&quot;105&quot; x2=&quot;535&quot; y2=&quot;212&quot; class=&quot;wire power&quot;/&gt;
+    &lt;polyline points=&quot;535,212 525,222 545,234 525,246 545,258 525,270 545,282 535,292&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;555&quot; y=&quot;253&quot;&gt;R8 10 Ω&lt;/text&gt;
+    &lt;line x1=&quot;535&quot; y1=&quot;292&quot; x2=&quot;680&quot; y2=&quot;292&quot; class=&quot;wire power&quot;/&gt;
+    &lt;circle cx=&quot;596&quot; cy=&quot;292&quot; r=&quot;4&quot; class=&quot;node&quot;/&gt;
+    &lt;text x=&quot;596&quot; y=&quot;270&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+5V_ADC ≈ 4,9 V&lt;/text&gt;
+    &lt;line x1=&quot;596&quot; y1=&quot;292&quot; x2=&quot;596&quot; y2=&quot;345&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;578&quot; y1=&quot;345&quot; x2=&quot;614&quot; y2=&quot;345&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M578 358 Q596 346 614 358&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;596&quot; y1=&quot;358&quot; x2=&quot;596&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;616&quot; y=&quot;350&quot;&gt;C7 100 µF&lt;/text&gt;
+    &lt;text x=&quot;616&quot; y=&quot;371&quot; class=&quot;small&quot;&gt;+ C8 100 nF&lt;/text&gt;
+    &lt;rect x=&quot;680&quot; y=&quot;254&quot; width=&quot;135&quot; height=&quot;77&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;747&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot;&gt;PCM1808&lt;/text&gt;
+    &lt;text x=&quot;747&quot; y=&quot;305&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;pino +5V&lt;/text&gt;
+
+    &lt;!-- 3.3 LDO --&gt;
+    &lt;line x1=&quot;535&quot; y1=&quot;105&quot; x2=&quot;535&quot; y2=&quot;185&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;535&quot; y1=&quot;185&quot; x2=&quot;735&quot; y2=&quot;185&quot; class=&quot;wire power&quot;/&gt;
+    &lt;rect x=&quot;735&quot; y=&quot;151&quot; width=&quot;115&quot; height=&quot;68&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;792&quot; y=&quot;176&quot; text-anchor=&quot;middle&quot;&gt;Módulo LDO 3,3 V&lt;/text&gt;
+    &lt;text x=&quot;792&quot; y=&quot;199&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;IN • GND • OUT&lt;/text&gt;
+    &lt;line x1=&quot;792&quot; y1=&quot;219&quot; x2=&quot;792&quot; y2=&quot;238&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;792&quot; y1=&quot;238&quot; x2=&quot;830&quot; y2=&quot;238&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;830&quot; y1=&quot;238&quot; x2=&quot;830&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;850&quot; y1=&quot;185&quot; x2=&quot;927&quot; y2=&quot;185&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;889&quot; y=&quot;163&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+3V3_ADC&lt;/text&gt;
+    &lt;rect x=&quot;865&quot; y=&quot;254&quot; width=&quot;132&quot; height=&quot;77&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;931&quot; y=&quot;280&quot; text-anchor=&quot;middle&quot;&gt;PCM1808&lt;/text&gt;
+    &lt;text x=&quot;931&quot; y=&quot;305&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;pino 3.3&lt;/text&gt;
+    &lt;line x1=&quot;927&quot; y1=&quot;185&quot; x2=&quot;927&quot; y2=&quot;254&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;862&quot; y=&quot;225&quot; class=&quot;tiny&quot;&gt;capacitores conforme o LDO&lt;/text&gt;
+
+    &lt;!-- Analog 9V filter --&gt;
+    &lt;line x1=&quot;230&quot; y1=&quot;105&quot; x2=&quot;300&quot; y2=&quot;105&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;300&quot; y1=&quot;105&quot; x2=&quot;300&quot; y2=&quot;305&quot; class=&quot;wire power&quot;/&gt;
+    &lt;polyline points=&quot;300,305 290,315 310,327 290,339 310,351 290,363 310,375 300,385&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;320&quot; y=&quot;347&quot;&gt;R9 10 Ω&lt;/text&gt;
+    &lt;line x1=&quot;300&quot; y1=&quot;385&quot; x2=&quot;455&quot; y2=&quot;385&quot; class=&quot;wire power&quot;/&gt;
+    &lt;circle cx=&quot;370&quot; cy=&quot;385&quot; r=&quot;4&quot; class=&quot;node&quot;/&gt;
+    &lt;text x=&quot;370&quot; y=&quot;363&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+9V_A&lt;/text&gt;
+    &lt;line x1=&quot;370&quot; y1=&quot;385&quot; x2=&quot;370&quot; y2=&quot;412&quot; class=&quot;wire power&quot;/&gt;
+    &lt;line x1=&quot;352&quot; y1=&quot;412&quot; x2=&quot;388&quot; y2=&quot;412&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M352 425 Q370 413 388 425&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;370&quot; y1=&quot;425&quot; x2=&quot;370&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;392&quot; y=&quot;420&quot; class=&quot;small&quot;&gt;47 µF + 100 nF&lt;/text&gt;
+    &lt;rect x=&quot;455&quot; y=&quot;348&quot; width=&quot;117&quot; height=&quot;74&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;513&quot; y=&quot;374&quot; text-anchor=&quot;middle&quot;&gt;TL072&lt;/text&gt;
+    &lt;text x=&quot;513&quot; y=&quot;398&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;pino 8 = +9V_A&lt;/text&gt;
+    &lt;text x=&quot;513&quot; y=&quot;417&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;pino 4 = GND&lt;/text&gt;
+    &lt;line x1=&quot;513&quot; y1=&quot;422&quot; x2=&quot;513&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+
+    &lt;!-- Ground bus --&gt;
+    &lt;line x1=&quot;60&quot; y1=&quot;448&quot; x2=&quot;960&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;960&quot; y1=&quot;448&quot; x2=&quot;960&quot; y2=&quot;461&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;942&quot; y1=&quot;461&quot; x2=&quot;978&quot; y2=&quot;461&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;948&quot; y1=&quot;469&quot; x2=&quot;972&quot; y2=&quot;469&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;954&quot; y1=&quot;477&quot; x2=&quot;966&quot; y2=&quot;477&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;64&quot; y=&quot;477&quot;&gt;GND estrela: jack, TL072, PCM1808, reguladores e ESP32&lt;/text&gt;
+
+    &lt;!-- VMID inset --&gt;
+    &lt;rect x=&quot;22&quot; y=&quot;230&quot; width=&quot;245&quot; height=&quot;192&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;144&quot; y=&quot;254&quot; text-anchor=&quot;middle&quot; class=&quot;bias-label&quot;&gt;Gerador de VMID_4V5 — U1A&lt;/text&gt;
+    &lt;line x1=&quot;50&quot; y1=&quot;278&quot; x2=&quot;50&quot; y2=&quot;305&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;50&quot; y=&quot;273&quot; text-anchor=&quot;middle&quot; class=&quot;power-label&quot;&gt;+9V_A&lt;/text&gt;
+    &lt;polyline points=&quot;50,305 40,315 60,327 40,339 60,351 50,361&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;text x=&quot;72&quot; y=&quot;335&quot;&gt;R1 47 kΩ&lt;/text&gt;
+    &lt;circle cx=&quot;50&quot; cy=&quot;375&quot; r=&quot;4&quot; class=&quot;node bias-node&quot;/&gt;
+    &lt;line x1=&quot;50&quot; y1=&quot;361&quot; x2=&quot;50&quot; y2=&quot;390&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;polyline points=&quot;50,390 40,400 60,412&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;text x=&quot;72&quot; y=&quot;405&quot;&gt;R2 47 kΩ&lt;/text&gt;
+    &lt;line x1=&quot;50&quot; y1=&quot;412&quot; x2=&quot;50&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;50&quot; y1=&quot;375&quot; x2=&quot;101&quot; y2=&quot;375&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;101&quot; y1=&quot;375&quot; x2=&quot;101&quot; y2=&quot;350&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;101&quot; y1=&quot;350&quot; x2=&quot;117&quot; y2=&quot;350&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;82&quot; y1=&quot;375&quot; x2=&quot;82&quot; y2=&quot;392&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;70&quot; y1=&quot;392&quot; x2=&quot;94&quot; y2=&quot;392&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;70&quot; y1=&quot;400&quot; x2=&quot;94&quot; y2=&quot;400&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;82&quot; y1=&quot;400&quot; x2=&quot;82&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;path d=&quot;M117 330 L117 410 L193 370 Z&quot; class=&quot;component&quot;/&gt;
+    &lt;text x=&quot;128&quot; y=&quot;354&quot;&gt;3 +&lt;/text&gt;
+    &lt;text x=&quot;128&quot; y=&quot;397&quot;&gt;2 −&lt;/text&gt;
+    &lt;text x=&quot;157&quot; y=&quot;374&quot; text-anchor=&quot;middle&quot;&gt;TL072A&lt;/text&gt;
+    &lt;line x1=&quot;193&quot; y1=&quot;370&quot; x2=&quot;235&quot; y2=&quot;370&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;text x=&quot;199&quot; y=&quot;356&quot; class=&quot;small&quot;&gt;1&lt;/text&gt;
+    &lt;line x1=&quot;219&quot; y1=&quot;370&quot; x2=&quot;219&quot; y2=&quot;414&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;219&quot; y1=&quot;414&quot; x2=&quot;117&quot; y2=&quot;414&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;line x1=&quot;117&quot; y1=&quot;414&quot; x2=&quot;117&quot; y2=&quot;390&quot; class=&quot;wire bias&quot;/&gt;
+    &lt;text x=&quot;231&quot; y=&quot;397&quot; class=&quot;bias-label&quot;&gt;VMID_4V5&lt;/text&gt;
+    &lt;text x=&quot;93&quot; y=&quot;389&quot; class=&quot;tiny&quot;&gt;47 µF + 100 nF&lt;/text&gt;
+  &lt;/svg&gt;
+
+  &lt;h3&gt;3. PCM1808 em mono e conexão I2S ao ESP32&lt;/h3&gt;
+  &lt;svg class=&quot;sheet&quot; viewBox=&quot;0 0 1000 470&quot; role=&quot;img&quot; aria-labelledby=&quot;dig-title dig-desc&quot;&gt;
+    &lt;title id=&quot;dig-title&quot;&gt;Conexões da placa PCM1808 ao ESP32&lt;/title&gt;
+    &lt;desc id=&quot;dig-desc&quot;&gt;A entrada LIN recebe o pré-amplificador, RIN é silenciada, os pinos de modo selecionam I2S escravo e os clocks são gerados pelo ESP32.&lt;/desc&gt;
+
+    &lt;!-- Front-end and board --&gt;
+    &lt;rect x=&quot;28&quot; y=&quot;83&quot; width=&quot;170&quot; height=&quot;85&quot; rx=&quot;5&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;113&quot; y=&quot;110&quot; text-anchor=&quot;middle&quot;&gt;Pré-amplificador&lt;/text&gt;
+    &lt;text x=&quot;113&quot; y=&quot;135&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;saída AC, 0 V DC&lt;/text&gt;
+    &lt;text x=&quot;113&quot; y=&quot;156&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;máximo 3 Vpp&lt;/text&gt;
+    &lt;line x1=&quot;198&quot; y1=&quot;125&quot; x2=&quot;320&quot; y2=&quot;125&quot; class=&quot;wire signal&quot;/&gt;
+    &lt;text x=&quot;257&quot; y=&quot;108&quot; text-anchor=&quot;middle&quot; class=&quot;stage&quot;&gt;MONO&lt;/text&gt;
+
+    &lt;rect x=&quot;320&quot; y=&quot;45&quot; width=&quot;290&quot; height=&quot;365&quot; rx=&quot;8&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;465&quot; y=&quot;75&quot; text-anchor=&quot;middle&quot;&gt;Módulo PCM1808&lt;/text&gt;
+    &lt;text x=&quot;465&quot; y=&quot;97&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;usar os nomes impressos na sua placa&lt;/text&gt;
+
+    &lt;!-- Analog pins --&gt;
+    &lt;circle cx=&quot;320&quot; cy=&quot;125&quot; r=&quot;4&quot; class=&quot;node signal-node&quot;/&gt;
+    &lt;text x=&quot;342&quot; y=&quot;130&quot;&gt;LIN&lt;/text&gt;
+    &lt;line x1=&quot;212&quot; y1=&quot;196&quot; x2=&quot;320&quot; y2=&quot;196&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;212&quot; y1=&quot;196&quot; x2=&quot;212&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;265&quot; y=&quot;182&quot; text-anchor=&quot;middle&quot;&gt;JP1: ligação direta ao GND&lt;/text&gt;
+    &lt;text x=&quot;342&quot; y=&quot;201&quot;&gt;RIN não utilizado&lt;/text&gt;
+    &lt;line x1=&quot;320&quot; y1=&quot;236&quot; x2=&quot;270&quot; y2=&quot;236&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;270&quot; y1=&quot;236&quot; x2=&quot;270&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;342&quot; y=&quot;241&quot;&gt;GND analógico&lt;/text&gt;
+
+    &lt;!-- Power pins --&gt;
+    &lt;line x1=&quot;320&quot; y1=&quot;290&quot; x2=&quot;250&quot; y2=&quot;290&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;245&quot; y=&quot;295&quot; text-anchor=&quot;end&quot; class=&quot;power-label&quot;&gt;+5V_ADC filtrado&lt;/text&gt;
+    &lt;text x=&quot;342&quot; y=&quot;295&quot;&gt;+5V&lt;/text&gt;
+    &lt;line x1=&quot;320&quot; y1=&quot;330&quot; x2=&quot;250&quot; y2=&quot;330&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;245&quot; y=&quot;335&quot; text-anchor=&quot;end&quot; class=&quot;power-label&quot;&gt;+3V3_ADC&lt;/text&gt;
+    &lt;text x=&quot;342&quot; y=&quot;335&quot;&gt;3.3&lt;/text&gt;
+    &lt;line x1=&quot;320&quot; y1=&quot;370&quot; x2=&quot;270&quot; y2=&quot;370&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;270&quot; y1=&quot;370&quot; x2=&quot;270&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;342&quot; y=&quot;375&quot;&gt;GND digital&lt;/text&gt;
+
+    &lt;!-- Mode pins --&gt;
+    &lt;text x=&quot;470&quot; y=&quot;122&quot; class=&quot;digital-label&quot;&gt;CONFIGURAÇÃO&lt;/text&gt;
+    &lt;text x=&quot;470&quot; y=&quot;151&quot;&gt;FMT&lt;/text&gt;
+    &lt;text x=&quot;470&quot; y=&quot;188&quot;&gt;MD0&lt;/text&gt;
+    &lt;text x=&quot;470&quot; y=&quot;225&quot;&gt;MD1&lt;/text&gt;
+    &lt;line x1=&quot;520&quot; y1=&quot;146&quot; x2=&quot;556&quot; y2=&quot;146&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;556,146 566,136 578,156 590,136 602,146&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;602&quot; y1=&quot;146&quot; x2=&quot;602&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;520&quot; y1=&quot;183&quot; x2=&quot;556&quot; y2=&quot;183&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;556,183 566,173 578,193 590,173 602,183&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;602&quot; y1=&quot;183&quot; x2=&quot;602&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;520&quot; y1=&quot;220&quot; x2=&quot;556&quot; y2=&quot;220&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;556,220 566,210 578,230 590,210 602,220&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;602&quot; y1=&quot;220&quot; x2=&quot;602&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;555&quot; y=&quot;266&quot; class=&quot;small&quot;&gt;3 × 10 kΩ para GND&lt;/text&gt;
+    &lt;text x=&quot;470&quot; y=&quot;291&quot; class=&quot;small&quot;&gt;FMT=0 → I2S&lt;/text&gt;
+    &lt;text x=&quot;470&quot; y=&quot;313&quot; class=&quot;small&quot;&gt;MD1=0 e MD0=0 → escravo&lt;/text&gt;
+
+    &lt;!-- ESP --&gt;
+    &lt;rect x=&quot;753&quot; y=&quot;45&quot; width=&quot;220&quot; height=&quot;365&quot; rx=&quot;8&quot; class=&quot;block&quot;/&gt;
+    &lt;text x=&quot;863&quot; y=&quot;75&quot; text-anchor=&quot;middle&quot;&gt;ESP32-WROOM DevKit&lt;/text&gt;
+    &lt;text x=&quot;863&quot; y=&quot;97&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;I2S RX, mestre, 48 kHz&lt;/text&gt;
+
+    &lt;!-- SCK --&gt;
+    &lt;text x=&quot;590&quot; y=&quot;115&quot; text-anchor=&quot;end&quot;&gt;SCK&lt;/text&gt;
+    &lt;line x1=&quot;610&quot; y1=&quot;110&quot; x2=&quot;655&quot; y2=&quot;110&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;655,110 665,100 677,120 689,100 701,120 713,110&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;line x1=&quot;713&quot; y1=&quot;110&quot; x2=&quot;753&quot; y2=&quot;110&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;text x=&quot;684&quot; y=&quot;88&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;33 Ω&lt;/text&gt;
+    &lt;text x=&quot;770&quot; y=&quot;115&quot; class=&quot;digital-label&quot;&gt;GPIO0 MCLK&lt;/text&gt;
+    &lt;text x=&quot;640&quot; y=&quot;136&quot; class=&quot;tiny&quot;&gt;12,288 MHz (256 × fs)&lt;/text&gt;
+
+    &lt;!-- BCK --&gt;
+    &lt;text x=&quot;590&quot; y=&quot;180&quot; text-anchor=&quot;end&quot;&gt;BCK&lt;/text&gt;
+    &lt;line x1=&quot;610&quot; y1=&quot;175&quot; x2=&quot;655&quot; y2=&quot;175&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;655,175 665,165 677,185 689,165 701,185 713,175&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;line x1=&quot;713&quot; y1=&quot;175&quot; x2=&quot;753&quot; y2=&quot;175&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;text x=&quot;684&quot; y=&quot;153&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;33 Ω&lt;/text&gt;
+    &lt;text x=&quot;770&quot; y=&quot;180&quot; class=&quot;digital-label&quot;&gt;GPIO27 BCLK&lt;/text&gt;
+    &lt;text x=&quot;640&quot; y=&quot;201&quot; class=&quot;tiny&quot;&gt;3,072 MHz (64 × fs)&lt;/text&gt;
+
+    &lt;!-- LRC --&gt;
+    &lt;text x=&quot;590&quot; y=&quot;245&quot; text-anchor=&quot;end&quot;&gt;LRC&lt;/text&gt;
+    &lt;line x1=&quot;610&quot; y1=&quot;240&quot; x2=&quot;655&quot; y2=&quot;240&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;655,240 665,230 677,250 689,230 701,250 713,240&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;line x1=&quot;713&quot; y1=&quot;240&quot; x2=&quot;753&quot; y2=&quot;240&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;text x=&quot;684&quot; y=&quot;218&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;33 Ω&lt;/text&gt;
+    &lt;text x=&quot;770&quot; y=&quot;245&quot; class=&quot;digital-label&quot;&gt;GPIO14 WS/LRCK&lt;/text&gt;
+    &lt;text x=&quot;640&quot; y=&quot;266&quot; class=&quot;tiny&quot;&gt;48.000 Hz&lt;/text&gt;
+
+    &lt;!-- DOUT --&gt;
+    &lt;text x=&quot;590&quot; y=&quot;310&quot; text-anchor=&quot;end&quot;&gt;OUT&lt;/text&gt;
+    &lt;line x1=&quot;610&quot; y1=&quot;305&quot; x2=&quot;655&quot; y2=&quot;305&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;polyline points=&quot;655,305 665,295 677,315 689,295 701,315 713,305&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;line x1=&quot;713&quot; y1=&quot;305&quot; x2=&quot;753&quot; y2=&quot;305&quot; class=&quot;wire digital&quot;/&gt;
+    &lt;text x=&quot;684&quot; y=&quot;283&quot; text-anchor=&quot;middle&quot; class=&quot;small&quot;&gt;33 Ω&lt;/text&gt;
+    &lt;text x=&quot;770&quot; y=&quot;310&quot; class=&quot;digital-label&quot;&gt;GPIO34 DIN&lt;/text&gt;
+    &lt;text x=&quot;640&quot; y=&quot;331&quot; class=&quot;tiny&quot;&gt;áudio I2S 24 bits&lt;/text&gt;
+
+    &lt;!-- ESP power --&gt;
+    &lt;line x1=&quot;753&quot; y1=&quot;360&quot; x2=&quot;700&quot; y2=&quot;360&quot; class=&quot;wire power&quot;/&gt;
+    &lt;text x=&quot;770&quot; y=&quot;365&quot; class=&quot;power-label&quot;&gt;5V/VIN ← +5V_SYS&lt;/text&gt;
+    &lt;line x1=&quot;753&quot; y1=&quot;392&quot; x2=&quot;700&quot; y2=&quot;392&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;700&quot; y1=&quot;392&quot; x2=&quot;700&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;770&quot; y=&quot;397&quot;&gt;GND&lt;/text&gt;
+
+    &lt;!-- Ground --&gt;
+    &lt;line x1=&quot;80&quot; y1=&quot;425&quot; x2=&quot;930&quot; y2=&quot;425&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;930&quot; y1=&quot;425&quot; x2=&quot;930&quot; y2=&quot;440&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;912&quot; y1=&quot;440&quot; x2=&quot;948&quot; y2=&quot;440&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;918&quot; y1=&quot;448&quot; x2=&quot;942&quot; y2=&quot;448&quot; class=&quot;wire&quot;/&gt;
+    &lt;line x1=&quot;924&quot; y1=&quot;456&quot; x2=&quot;936&quot; y2=&quot;456&quot; class=&quot;wire&quot;/&gt;
+    &lt;text x=&quot;80&quot; y=&quot;455&quot;&gt;Todos os GND unidos; retorno do jack não deve compartilhar o caminho de corrente do buck/ESP32.&lt;/text&gt;
+  &lt;/svg&gt;
+
+  &lt;div class=&quot;notes&quot; aria-label=&quot;Notas de montagem&quot;&gt;
+    &lt;div&gt;• TL072 DIP-8: 1=OUT A, 2=IN− A, 3=IN+ A, 4=GND, 5=IN+ B, 6=IN− B, 7=OUT B, 8=+9 V.&lt;/div&gt;
+    &lt;div&gt;• O capacitor C3 deve ser bipolar ou eletrolítico com o terminal positivo voltado para o TL072.&lt;/div&gt;
+    &lt;div&gt;• Os resistores de 33 Ω ficam próximos ao pino que gera cada sinal digital.&lt;/div&gt;
+    &lt;div&gt;• GPIO0 é pino de boot: a entrada SCK do módulo não pode mantê-lo em nível baixo durante a inicialização.&lt;/div&gt;
+    &lt;div&gt;• Não alimente simultaneamente o pino 5V/VIN por USB e pela fonte externa sem verificar o circuito da DevKit.&lt;/div&gt;
+    &lt;div&gt;• As fotos da placa real confirmam capacitores de acoplamento em LIN/RIN; por isso o RIN não utilizado pode ser ligado diretamente ao GND.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerdown&quot;, handlePointer);
+    document.removeEventListener(&quot;pointercancel&quot;, handlePointer);
+    document.removeEventListener(&quot;click&quot;, handleTouchClick);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerdown&quot;, handlePointer);
+  document.addEventListener(&quot;pointercancel&quot;, handlePointer);
+  document.addEventListener(&quot;click&quot;, handleTouchClick);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>

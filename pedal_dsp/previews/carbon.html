@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedal DSP — prévia das skins</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.45 sans-serif; color: #24343b; background: #f5f6f4; max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+  h1 { margin-bottom: 0; }
+  label { display: block; margin: 12px 0 6px; }
+  select, button { font: inherit; padding: 9px 12px; border: 1px solid #aab5b8; border-radius: 5px; background: white; max-width: 100%; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  input[type=range] { width: 100%; margin: 10px 0; height: 28px; touch-action: pan-y pinch-zoom; accent-color: #146c72; }
+  fieldset { min-width: 0; margin: 16px 0; border: 1px solid #c5ced0; border-radius: 8px; padding: 16px; background: #fff; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .signal-chain { display: grid; grid-template-columns: 1fr .9fr 1fr; gap: 16px; align-items: start; }
+  .signal-chain fieldset { margin: 4px 0 16px; padding: 12px; }
+  .input-stage { border-top: 3px solid #076b75; }
+  .output-stage { border-top: 3px solid #7d4720; }
+  .graph { width: 100%; display: block; background: #fafbfc; border: 1px solid #dce2e4; border-radius: 4px; }
+  .graph text { font: 15px sans-serif; fill: #465963; }
+  .legend { font-size: .8em; margin: 4px 0 16px; }
+  .legend span { display: inline-block; width: 20px; margin-right: 4px; border-top: 3px solid #076b75; vertical-align: middle; }
+  .legend .post { border-color: #7d4720; }
+  .legend .eq-only { border-top: 2px dashed #667780; margin-left: 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  #apply { background: #146c72; color: white; border-color: #146c72; }
+  #retentionStatus { font-size: .9em; }
+  output { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 880px) { .signal-chain { grid-template-columns: 1fr; } body { margin: 16px auto; } }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #aaa; padding: 5px 8px; text-align: left; }
+  th { width: 55%; }
+  .note { color: #444; font-size: .9em; }
+  .error { color: #a00; }
+  .deck-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .deck-title h1 { margin: 0; }
+  .deck-title small { display: block; font: 12px monospace; letter-spacing: .15em; }
+  .skin-picker { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .skin-picker label { margin: 0; }
+  .skin-picker select { font-size: 12px; padding: 6px; width: auto; }
+  .calibration { border: 1px solid #c5ced0; border-radius: 8px; padding: 18px; background: #fff; margin: 20px 0; }
+  .calibration h2 { margin: 0 0 12px; font-size: 1.1em; }
+  .calibration-readings { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px 0; }
+  .readout { display: block; font: 24px monospace; margin: 5px 0; }
+  .meter-track { height: 24px; background: #dce4e6; position: relative; overflow: hidden; border: 1px solid #89959c; }
+  .meter-fill { height: 100%; width: 100%; clip-path: inset(0 100% 0 0); background: linear-gradient(90deg,#137e83 0%,#137e83 70%,#d18a20 90%,#dd491c 98%); transition: clip-path .15s; }
+  .meter-track::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#ffffff80 calc(2% - 2px),#ffffff80 2%); }
+  .meter-labels { display: flex; justify-content: space-between; font: 11px monospace; margin-top: 4px; }
+  .input-notice { font-weight: bold; margin: 12px 0 4px; }
+  .calibration[data-level="1"] { border-color: #a35d00; }
+  .calibration[data-level="2"] { border-color: #c33b15; }
+  .calibration[data-level="1"] .input-notice { color: #925000; }
+  .calibration[data-level="2"] .input-notice { color: #b52709; }
+  .calibration-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .calibration .note { margin-bottom: 0; }
+  @media (max-width: 450px) { .deck-title { align-items: start; } .deck-title h1 { font-size: 26px; } .readout { font-size: 20px; } }
+  [hidden] { display: none; }
+</style>
+<style>
+/* Skin local: somente CSS, sem imagens, fontes ou bibliotecas externas. */
+body.retro {
+  color-scheme: dark;
+  color: #bed2df;
+  background: radial-gradient(ellipse at 50% 0,#243241 0,#10151d 55%,#090c11 100%);
+  font: 14px/1.55 "Segoe UI",Arial,sans-serif;
+  max-width: 1216px;
+  padding: 0 20px 32px;
+  margin: 26px auto;
+  --cyan: #7de7ef;
+  --blue: #8baeff;
+  --orange: #ffad59;
+}
+.retro .deck-title {
+  background: linear-gradient(#59616d 0,#2e3542 7%,#222936 48%,#161b24 52%,#343e50 100%);
+  padding: 18px 22px;
+  border: 1px solid #637186;
+  border-bottom-color: #080c12;
+  border-radius: 14px 14px 0 0;
+  box-shadow: inset 0 1px #8895a4,inset 0 -3px #10151d,0 7px 22px #0006;
+}
+.retro .deck-title h1 {
+  color: #dae9f7;
+  font: italic 700 30px/1.2 "Segoe UI",sans-serif;
+  text-shadow: 0 2px 2px #000;
+  letter-spacing: -.03em;
+}
+.retro .deck-title h1 span { color: var(--orange); }
+.retro .deck-title small { font: 10px/2 monospace; color: #93a5b8; letter-spacing: .23em; }
+.retro .signal-route {
+  margin: 0;
+  padding: 10px 22px;
+  border: 1px solid #41516a;
+  background: #080d13;
+  color: var(--cyan);
+  font: 11px/1.6 Consolas,monospace;
+  letter-spacing: .13em;
+}
+.retro .signal-route span { color: var(--orange); margin: 0 12px; }
+.retro #connection {
+  background: #171e29;
+  color: #a6b6c7;
+  padding: 6px 22px;
+  margin: 0 0 18px;
+  border: 1px solid #41516a;
+  border-top: 0;
+  font: 11px/1.7 Consolas,monospace;
+  border-radius: 0 0 6px 6px;
+}
+.retro #connection::before { content: '● '; color: var(--cyan); }
+.retro #connection.error::before { color: var(--orange); }
+.retro fieldset,.retro .calibration,.retro .diagnostics-panel {
+  background: linear-gradient(110deg,#29313d,#1e2530 55%,#252e3b);
+  border: 1px solid #5a687e;
+  border-bottom-color: #111721;
+  border-radius: 8px;
+  box-shadow: inset 0 1px #7d889744,inset 0 -2px #080d1480,0 4px 10px #0004;
+}
+.retro #formFields { padding: 18px 20px 20px; }
+.retro legend {
+  color: var(--blue);
+  text-transform: uppercase;
+  font: 700 12px/1.6 Consolas,monospace;
+  letter-spacing: .06em;
+  padding: 0 8px;
+  background: #202835;
+  border: 1px solid #4d5d75;
+  border-radius: 3px;
+}
+.retro label { color: #c5d4e1; margin-top: 15px; }
+.retro output { color: var(--orange); font-family: Consolas,monospace; }
+.retro .note { color: #a2b2c2; font-size: 12px; line-height: 1.55; }
+.retro .signal-chain { gap: 14px; margin-top: 20px; }
+.retro .signal-chain fieldset { padding: 14px; background: linear-gradient(#202936,#1c2430); }
+.retro .input-stage { border-top: 2px solid var(--cyan); }
+.retro .output-stage { border-top: 2px solid var(--orange); }
+.retro .signal-chain fieldset:nth-child(2) { border-top: 2px solid var(--blue); }
+.retro .signal-chain legend { font-size: 11px; }
+.retro .graph {
+  background: #060e15;
+  border-color: #4a5c73;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 5px #0009;
+}
+.retro .graph rect { fill: #060e15; }
+.retro .graph text { fill: #9db9c8; font-family: Consolas,monospace; }
+.retro .graph path[stroke="#e1e6e8"] { stroke: #16313d; }
+.retro .graph path[stroke="#89959c"] { stroke: #415765; }
+.retro .graph path[stroke="#667780"] { stroke: #8baeff; opacity: .75; }
+.retro .graph path[stroke="#076b75"] { stroke: var(--cyan); }
+.retro .graph path[stroke="#7d4720"] { stroke: var(--orange); }
+.retro .legend { color: #aec2d1; font: 10px/1.8 Consolas,monospace; margin-top: 7px; }
+.retro .legend span { border-color: var(--cyan); }
+.retro .legend .post { border-color: var(--orange); }
+.retro .legend .eq-only { border-color: var(--blue); }
+.retro select {
+  color: var(--cyan);
+  background: #08111a;
+  border: 1px solid #576a84;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 4px #000a;
+  padding: 9px 10px;
+  font-size: 13px;
+  width: 100%;
+}
+.retro #mode { max-width: 460px; font-weight: 600; color: var(--orange); }
+.retro button {
+  color: #c1d5f7;
+  border: 1px solid #637a9e;
+  border-bottom-color: #0c1321;
+  border-radius: 5px;
+  padding: 9px 14px;
+  background: linear-gradient(#4c5e7d,#26354d 48%,#1a253a 51%,#35496b);
+  box-shadow: inset 0 1px #b9d4ff55,0 2px 3px #0005;
+  font: 600 12px/1.5 "Segoe UI",sans-serif;
+  letter-spacing: .02em;
+}
+.retro button:hover:not(:disabled) { border-color: var(--cyan); color: #fff; }
+.retro button:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 4px #0009; }
+.retro button:disabled { color: #8e9db2; opacity: .65; }
+.retro #apply {
+  color: #16120b;
+  background: linear-gradient(#ffce91,#eea759 48%,#d38b3b 51%,#f4b56b);
+  border-color: #ffd19d;
+  border-bottom-color: #824d20;
+  min-width: 115px;
+}
+.retro .skin-picker { color: #a9bfd5; font: 11px Consolas,monospace; }
+.retro .skin-picker select { width: auto; max-width: 190px; font-size: 11px; padding: 6px 8px; }
+.retro input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  height: 30px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.retro input[type=range]::-webkit-slider-runnable-track {
+  height: 9px;
+  border: 1px solid #09111d;
+  border-top-color: #060b12;
+  border-bottom-color: #56657c;
+  background: repeating-linear-gradient(90deg,#738fb7 0,#738fb7 2px,#203047 2px,#203047 7px);
+  box-shadow: inset 0 2px 3px #0008;
+}
+.retro input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 24px;
+  margin-top: -9px;
+  border: 1px solid #8ea2ba;
+  border-bottom-color: #0b1321;
+  border-radius: 3px;
+  background: linear-gradient(#dce4ed,#697e9e 42%,#182d4b 45%,#78a7f2 51%,#263b5b 57%,#5c7192);
+  box-shadow: 0 2px 4px #0009,inset 0 1px #fff8;
+}
+.retro input[type=range]::-moz-range-track { height: 7px; background: #293a52; border: 1px solid #607594; }
+.retro input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 1px solid #8ea2ba; border-radius: 3px; background: linear-gradient(#d0deef,#536e99,#90b6f3); }
+.retro :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.retro .calibration { padding: 0 20px 18px; }
+.retro .calibration h2 {
+  color: var(--blue);
+  font: 700 12px/1.7 Consolas,monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 9px 0;
+  border-bottom: 1px solid #52637b;
+  margin-bottom: 12px;
+}
+.retro .calibration h2 small { float: right; color: #9eafc2; font-size: 10px; font-weight: normal; }
+.retro .calibration-readings {
+  gap: 12px;
+  background: #060c12;
+  border: 1px solid #4b5c72;
+  border-radius: 3px;
+  padding: 14px 18px;
+  font: 11px/1.5 Consolas,monospace;
+  color: #93acbf;
+}
+.retro .readout { font: 34px/1.35 Consolas,monospace; color: var(--cyan); text-shadow: 0 0 9px #73e9ef22; }
+.retro #inputHeld { color: var(--orange); }
+.retro .meter-track { height: 19px; border-color: #586982; background: #060d14; }
+.retro .meter-fill { background: linear-gradient(90deg,#79e6ed 0%,#79e6ed 70%,#ffb960 90%,#ff7345 98%); }
+.retro .meter-track::after { background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#070c14 calc(2% - 2px),#070c14 2%); }
+.retro .meter-labels { color: #91a9bd; font-size: 10px; }
+.retro .input-notice { color: var(--cyan); font: 12px/1.7 Consolas,monospace; }
+.retro .calibration[data-level="1"] { border-color: #d59c4a; }
+.retro .calibration[data-level="2"] { border-color: #ff7850; box-shadow: inset 0 0 0 1px #ff785044,0 4px 10px #0004; }
+.retro .calibration[data-level="1"] .input-notice { color: #ffc777; }
+.retro .calibration[data-level="2"] .input-notice { color: #ff9571; }
+.retro #applyStatus { color: var(--orange); font: 12px/1.7 Consolas,monospace; margin-bottom: 6px; }
+.retro #retentionStatus { color: #a9c0d5; font-size: 12px; }
+.retro .actions { padding-top: 15px; border-top: 1px solid #455570; }
+.retro .diagnostics-panel { padding: 0 20px 15px; margin-top: 22px; }
+.retro .diagnostics-panel summary { cursor: pointer; color: var(--blue); font: 700 12px/1.8 Consolas,monospace; padding: 12px 0; text-transform: uppercase; }
+.retro .diagnostics-panel summary span { color: #8fa2b8; float: right; font-size: 10px; font-weight: normal; }
+.retro th,.retro td { border-color: #3e4c61; padding: 7px 10px; font-size: 12px; }
+.retro th { color: #adbed0; background: #1b2431; }
+.retro td { font-family: Consolas,monospace; color: var(--cyan); background: #0b141e; }
+.retro .page-footer { display: flex; justify-content: space-between; margin-top: 20px; color: #8ba1b7; font: 10px/1.6 Consolas,monospace; letter-spacing: .1em; }
+@media (max-width:880px) {
+  body.retro { max-width: 650px; }
+  .retro .signal-chain { gap: 12px; }
+  .retro .signal-chain fieldset { margin-bottom: 10px; }
+}
+@media (max-width:480px) {
+  body.retro { padding: 0 10px 24px; margin: 10px auto; }
+  .retro .deck-title { padding: 14px 12px; gap: 6px; }
+  .retro .deck-title h1 { font-size: 25px; }
+  .retro .deck-title small { font-size: 8px; letter-spacing: .12em; }
+  .retro .skin-picker { flex-direction: column; align-items: end; gap: 3px; }
+  .retro .skin-picker select { max-width: 150px; font-size: 10px; }
+  .retro .signal-route { padding: 8px 12px; letter-spacing: 0; font-size: 10px; }
+  .retro .signal-route span { margin: 0 5px; }
+  .retro #connection { padding: 6px 12px; }
+  .retro #formFields { padding: 14px 10px; }
+  .retro .calibration,.retro .diagnostics-panel { padding-left: 12px; padding-right: 12px; }
+  .retro .calibration h2 small { float: none; display: block; }
+  .retro .calibration-readings { padding: 12px; }
+  .retro .readout { font-size: 27px; }
+  .retro .calibration-readings .note { font-size: 10px; }
+  .retro .diagnostics-panel summary span { display: block; float: none; }
+  .retro .page-footer { letter-spacing: 0; font-size: 9px; }
+}
+
+</style>
+<style>
+/* Carbono azul: metal preto, cantos retos e LCD azul da primeira referencia. */
+body.retro.skin-carbon {
+  --cyan: #42b9ff; --blue: #54a8e9; --orange: #75caff;
+  color: #d0d0d0;
+  background: radial-gradient(ellipse at 50% 0,#36393c,#141617 55%,#090a0b);
+}
+.skin-carbon .deck-title {
+  border-color: #85888c #070808 #050505;
+  border-radius: 2px;
+  background: linear-gradient(150deg,#cbd2db 0,#59616a 3%,#111315 8%,transparent 17%),linear-gradient(#626365 0,#101112 32%,#070809 52%,#2b2d2e 94%,#090a0a);
+  box-shadow: inset 0 1px #d0d4d9,inset 0 -3px #030405,0 4px 12px #0009;
+  padding-top: 16px; padding-bottom: 16px;
+}
+.skin-carbon .deck-title h1 { font-style: normal; font-weight: 500; color: #f1f4f7; text-shadow: 1px 2px #000; }
+.skin-carbon .deck-title small { color: #a7afb5; }
+.skin-carbon .signal-route { border-color: #080909; background: #050a0e; box-shadow: inset 0 -2px #3d8cbc; }
+.skin-carbon #connection { border-color: #494c4e; color: #afb9c0; background: linear-gradient(#17191a,#303233); border-radius: 0; }
+.skin-carbon fieldset,.skin-carbon .calibration,.skin-carbon .diagnostics-panel {
+  border-radius: 1px;
+  border-color: #636567 #070809 #070809 #646769;
+  background: linear-gradient(#484a4c 0,#252728 16px,#323434 32px,#292b2c);
+  box-shadow: inset 0 1px #8a8c8e,inset 0 -3px #111213,0 3px 8px #0009;
+}
+.skin-carbon legend { background: linear-gradient(#090a0b,#26292b); border-color: #010202; border-radius: 0; box-shadow: 0 1px #62696f; }
+.skin-carbon .signal-chain fieldset { background: linear-gradient(#181a1b,#353738 26px,#292b2c); }
+.skin-carbon .signal-chain fieldset,.skin-carbon .input-stage,.skin-carbon .output-stage { border-top-color: #52585c; }
+.skin-carbon label { color: #d8d8d8; }
+.skin-carbon .note { color: #b0b6bc; }
+.skin-carbon .graph { border-color: #020607; border-radius: 0; box-shadow: 0 1px #59616a,inset 0 2px #000; }
+.skin-carbon .graph rect { fill: #050c12; }
+.skin-carbon .graph path[stroke="#e1e6e8"] { stroke: #163448; }
+.skin-carbon .graph path[stroke="#667780"] { stroke: #b7cbd9; }
+.skin-carbon .graph text { fill: #7fa2bd; }
+.skin-carbon .legend { color: #b3c2cc; }
+.skin-carbon .legend .eq-only { border-color: #b7cbd9; }
+.skin-carbon select { border-color: #050607; border-bottom-color: #687077; color: #55b7ee; background: #071018; border-radius: 1px; }
+.skin-carbon button {
+  border-color: #777d81 #070808 #040505 #63696d;
+  border-radius: 1px;
+  color: #49aff2;
+  background: linear-gradient(#4b5054,#111619 42%,#080d10 50%,#222a2f 54%,#303c44);
+  box-shadow: inset 0 1px #9ba5ac66,inset 0 -2px #070b0e,0 1px #000;
+  text-shadow: 0 0 5px #339dec44;
+  text-transform: uppercase;
+}
+.skin-carbon #apply { background: linear-gradient(#547e94,#1b3c50 45%,#092032 50%,#163c56); border-color: #83b5d0 #07131b #030c13; color: #8ed5ff; }
+.skin-carbon input[type=range]::-webkit-slider-runnable-track {
+  height: 7px; background: repeating-linear-gradient(90deg,#999da1 0,#999da1 1px,#171a1c 1px,#171a1c 8px); border-color: #030405 #030405 #747a7f;
+}
+.skin-carbon input[type=range]::-webkit-slider-thumb {
+  height: 26px; margin-top: -11px; border-radius: 0; border-color: #a2a7ab #171a1c #040607 #5a6267;
+  background: linear-gradient(90deg,#111416,#4c555b 25%,#b9c5cd 40%,#dce2e7 46%,#070b0e 50%,#566770 58%,#1b242a 75%,#10171c);
+}
+.skin-carbon input[type=range]::-moz-range-thumb { border-radius: 0; background: linear-gradient(90deg,#1b242a,#c0d0db,#16232c); }
+.skin-carbon .calibration h2 { border-bottom-color: #0b1013; text-shadow: 0 1px #000; }
+.skin-carbon .calibration-readings { border: 2px solid #030608; border-radius: 4px 4px 16px 4px; background: linear-gradient(165deg,#0b1c29,#040c12); box-shadow: inset 0 1px 8px #000,0 1px #747b80; color: #7199b8; }
+.skin-carbon .readout { text-shadow: 0 0 8px #0b92ee33; }
+.skin-carbon .meter-track { background: #03090e; border-color: #010406 #4d5963 #626a70 #010406; }
+.skin-carbon .meter-fill { background: linear-gradient(90deg,#2597d3 0%,#45baff 75%,#b9def5 90%,#ff9c6b 98%); }
+.skin-carbon .meter-track::after { background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#02080e calc(2% - 2px),#02080e 2%); }
+.skin-carbon .actions { border-color: #5d6367; }
+.skin-carbon th { background: #282c2e; }
+.skin-carbon td { background: #061019; }
+.skin-carbon .page-footer { color: #8297a7; }
+
+</style>
+<style>
+/* Prata classica: aluminio claro, botoes cromados e mostradores azul profundo. */
+body.retro.skin-silver {
+  color-scheme: light;
+  --cyan: #c3edff; --blue: #1d4773; --orange: #154f92;
+  color: #263747;
+  background: radial-gradient(ellipse at 50% 0,#d9e1ea,#8e9aa8 58%,#667482);
+}
+.skin-silver .deck-title {
+  padding-top: 17px; padding-bottom: 17px;
+  background: linear-gradient(#f8faff 0,#9faec1 5%,#ebf0f6 9%,#cbd4df 48%,#adbacb 51%,#edf3fa 98%,#8f9eb1);
+  border-color: #f9fcff #4e5b6d #405168 #e8eff7;
+  border-radius: 15px 15px 3px 3px;
+  box-shadow: inset 0 1px #fff,inset 0 -3px #8394aa,0 4px 13px #24334966;
+}
+.skin-silver .deck-title h1 { color: #263f60; font-style: normal; font-weight: 600; text-shadow: 0 1px #fff; letter-spacing: .01em; }
+.skin-silver .deck-title h1 span { color: #2778ba; }
+.skin-silver .deck-title small { color: #536780; text-shadow: 0 1px #fff; }
+.skin-silver .skin-picker { color: #314d70; }
+.skin-silver .skin-picker select { background: linear-gradient(#fff,#dce7f5); color: #1e426c; border-color: #7188a5; box-shadow: inset 0 1px #fff; }
+.skin-silver .signal-route { color: #c3e7ff; border-color: #334d71; background: linear-gradient(#3d5e89,#12385f); box-shadow: inset 0 2px 4px #08233e,inset 0 -1px #7fa4d5; }
+.skin-silver .signal-route span { color: #fff; }
+.skin-silver #connection { color: #314e6e; background: linear-gradient(#e4ebf3,#bdcada); border-color: #6d7f97; box-shadow: inset 0 -1px #f7faff; }
+.skin-silver #connection::before { color: #1a72a5; }
+.skin-silver fieldset,.skin-silver .calibration,.skin-silver .diagnostics-panel {
+  border-color: #f7fbff #778a9e #586e86 #eaf0f7;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#edf1f6,#cbd5e1 55%,#e9eef4);
+  box-shadow: inset 0 1px #fff,inset 0 -2px #b4c0cf,0 3px 8px #34496055;
+}
+.skin-silver legend { color: #244b76; background: linear-gradient(#f9fcff,#bdcce0); border-color: #91a7be; border-radius: 8px; text-shadow: 0 1px #fff; box-shadow: 0 1px #f5faff; }
+.skin-silver .signal-chain fieldset { background: linear-gradient(100deg,#edf2f8,#c9d5e4); border-top-color: #88a2c0; }
+.skin-silver .signal-chain fieldset:nth-child(2),.skin-silver .input-stage,.skin-silver .output-stage { border-top-color: #5e85b3; }
+.skin-silver label { color: #253d58; }
+.skin-silver output { color: #15558c; }
+.skin-silver .note { color: #495e76; }
+.skin-silver select { color: #143d6b; background: #f4f8fd; border-color: #8ba2bc; box-shadow: inset 0 2px 4px #69809b33,0 1px #fff; border-radius: 6px; }
+.skin-silver #mode { color: #164980; }
+.skin-silver button {
+  color: #2a4d79; text-shadow: 0 1px #fff;
+  border-color: #f8fcff #697f99 #536b89 #f5f9ff;
+  border-radius: 16px;
+  background: linear-gradient(#fff,#dce5ef 45%,#acbfd5 50%,#cddbed 64%,#f9fcff);
+  box-shadow: inset 0 1px #fff,inset 0 -1px #6d85a0,0 2px 3px #3c536b33;
+}
+.skin-silver button:hover:not(:disabled) { color: #0e3864; border-color: #3b7cbc; }
+.skin-silver button:disabled { color: #687c94; opacity: .7; }
+.skin-silver #apply { color: #f5faff; text-shadow: 0 1px #183a64; background: linear-gradient(#94bce5,#497db9 48%,#24558f 51%,#608fca); border-color: #c4e0ff #294f7f #183755; }
+.skin-silver input[type=range]::-webkit-slider-runnable-track {
+  height: 8px; border: 1px solid #7085a0; border-bottom-color: #f6faff;
+  background: linear-gradient(#344e71,#6e8db4); box-shadow: inset 0 2px 3px #122c4a77,0 1px #fff;
+}
+.skin-silver input[type=range]::-webkit-slider-thumb {
+  height: 22px; margin-top: -8px; border-color: #fff #556e8e #536886 #edf5ff; border-radius: 8px;
+  background: linear-gradient(#fff,#e1e9f2 34%,#a1b4cd 49%,#7192bd 53%,#f5faff 94%);
+  box-shadow: inset 0 1px #fff,0 1px 3px #182c4777;
+}
+.skin-silver input[type=range]::-moz-range-track { background: #496b97; border-color: #7892ae; }
+.skin-silver input[type=range]::-moz-range-thumb { border-radius: 8px; border-color: #fff #697e96 #586f88; background: linear-gradient(#fff,#c7d8ec,#819ec3,#f1f7ff); }
+.skin-silver :focus-visible { outline-color: #1b64a4; }
+.skin-silver .graph { border-color: #3b597d #f4faff #f4faff #3b597d; border-width: 2px; border-radius: 9px; background: #103865; box-shadow: inset 0 2px 6px #020c1a88; }
+.skin-silver .graph rect { fill: #103865; }
+.skin-silver .graph text { fill: #c1dff8; }
+.skin-silver .graph path[stroke="#e1e6e8"] { stroke: #29537f; }
+.skin-silver .graph path[stroke="#89959c"] { stroke: #6f97bd; }
+.skin-silver .graph path[stroke="#667780"] { stroke: #7daae9; }
+.skin-silver .graph path[stroke="#076b75"],.skin-silver .graph path[stroke="#7d4720"] { stroke: #d7f2ff; }
+.skin-silver .legend { color: #355274; }
+.skin-silver .legend span,.skin-silver .legend .post { border-color: #2a6397; }
+.skin-silver .legend .eq-only { border-color: #698bb0; }
+.skin-silver .calibration h2 { color: #2d4f75; border-color: #a4b5ca; text-shadow: 0 1px #fff; }
+.skin-silver .calibration h2 small { color: #4d6581; }
+.skin-silver .calibration-readings {
+  color: #d8eaff;
+  background: radial-gradient(ellipse at 70% 0,#486e9f,#143b68 55%,#082543);
+  border: 2px solid #536c8b; border-bottom-color: #faffff; border-right-color: #faffff; border-radius: 15px;
+  box-shadow: inset 0 3px 8px #04162f99,0 1px #8097b1;
+}
+.skin-silver .calibration-readings .readout,.skin-silver #inputHeld { color: #e2f5ff; text-shadow: 0 0 7px #a1c4ff55; }
+.skin-silver .calibration-readings .note { color: #c2d8f1; }
+.skin-silver .meter-track { border-color: #4f729a #f8fcff #f8fcff #4f729a; border-radius: 5px; background: #1b3d66; }
+.skin-silver .meter-fill { background: linear-gradient(90deg,#6cabe2 0%,#afd8ff 75%,#f1e0a6 90%,#ef9168 98%); }
+.skin-silver .meter-track::after { background: repeating-linear-gradient(90deg,transparent 0,transparent calc(2% - 2px),#173b65 calc(2% - 2px),#173b65 2%); }
+.skin-silver .meter-labels { color: #35577b; }
+.skin-silver .input-notice { color: #224f7c; }
+.skin-silver .calibration[data-level="1"] .input-notice { color: #825011; }
+.skin-silver .calibration[data-level="2"] .input-notice { color: #a13518; }
+.skin-silver #applyStatus { color: #1f5080; }
+.skin-silver #retentionStatus { color: #3d5876; }
+.skin-silver .actions { border-color: #9bafc6; }
+.skin-silver .diagnostics-panel summary { color: #2c517d; }
+.skin-silver .diagnostics-panel summary span { color: #4a6582; }
+.skin-silver th,.skin-silver td { border-color: #95aac1; }
+.skin-silver th { background: #d3deeb; color: #2b4562; }
+.skin-silver td { background: #f0f6fd; color: #1e4d7a; }
+.skin-silver .page-footer { color: #273f59; }
+
+</style>
+</head>
+<body class="retro">
+<aside style="margin:0 0 12px;padding:10px 14px;background:#e9f2ff;color:#183958;border:1px solid #7f9fc6;border-radius:5px;font:13px/1.5 sans-serif">
+<strong>PRÉVIA INTERATIVA · DADOS SIMULADOS</strong><br>Troque a skin no seletor. Os ajustes abaixo são só demonstração: esta página não se conecta ao pedal e não processa áudio.
+</aside>
+<header class="deck-title">
+  <h1>Pedal <span>DSP</span><small>LABORATÓRIO DE DISTORÇÃO</small></h1>
+  <div class="skin-picker"><label for="skinSelect">Skin</label><select id="skinSelect">
+    <option value="retro">Retrô azul e laranja</option>
+    <option value="carbon">Carbono azul</option>
+    <option value="silver">Prata clássica</option>
+    <option value="simple">Simples</option>
+  </select></div>
+</header>
+<p class="signal-route">01 ENTRADA <span>→</span> 02 DISTORÇÃO <span>→</span> 03 SAÍDA</p>
+<p id="connection" role="status">Conectando ao pedal…</p>
+<section id="calibration" class="calibration" data-level="0" aria-labelledby="calibrationTitle">
+  <h2 id="calibrationTitle">Calibração do ganho de entrada <small>ADC / antes dos efeitos</small></h2>
+  <div class="calibration-readings">
+    <div><span>Pico recente</span><output id="inputPeak" class="readout">—</output><span id="inputDb" class="note">Aguardando leitura</span></div>
+    <div><span>Maior pico desde zerar</span><output id="inputHeld" class="readout">—</output><span id="inputHeadroom" class="note">Aguardando leitura</span></div>
+  </div>
+  <div class="meter-track" role="img" id="inputMeter" aria-label="Pico de entrada do ADC"><div class="meter-fill" id="inputMeterFill"></div></div>
+  <div class="meter-labels"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100% FS</span></div>
+  <p id="inputNotice" class="input-notice" role="status">Aguardando diagnóstico…</p>
+  <div class="calibration-tools"><span id="inputHold" class="note">Aviso retido por 10 s após um pico alto.</span><button type="button" id="resetInput" disabled>Zerar aviso e pico</button></div>
+  <p class="note">Toque forte para calibrar. Aviso em 90% e destaque em 98% da escala do ADC, antes do ganho digital de 50%. O medidor usa o resumo de picos; não é um VU instantâneo. Recorte nos diodos ou no amplificador pode ocorrer abaixo dessa escala e deve ser conferido no osciloscópio.</p>
+</section>
+<form id="controls">
+  <fieldset id="formFields" disabled>
+    <legend>Controle do efeito</legend>
+    <label for="mode">Modo</label>
+    <select id="mode" name="modo">
+      <option value="0">Bypass</option>
+      <option value="1">Hard clipping original</option>
+      <option value="2">Hard clipping com ganho</option>
+      <option value="3">Personalizado — laboratório de distorção</option>
+    </select>
+    <p id="bypassHint">Reproduz a entrada com ganho fixo de 50%, sem compensação do ADC.</p>
+    <div id="hardSettings" hidden>
+      <label for="threshold">Limite de corte: <output id="thresholdValue" for="threshold">10,0%</output> da escala</label>
+      <input id="threshold" name="limiar_permil" type="range" min="1" max="1000" step="1" value="100">
+      <p id="originalHint" class="note">O modo original corta os picos sem amplificar depois. Valores menores também reduzem a amplitude.</p>
+      <div id="gainSettings" hidden>
+        <label for="outputLevel">Nível máximo de saída: <output id="outputValue" for="outputLevel">80,0%</output> FS</label>
+        <input id="outputLevel" name="nivel_saida_permil" type="range" min="0" max="800" step="1" value="800">
+        <p id="gainPreview" class="note"></p>
+        <p class="note">O ganho acompanha o corte, sem seguir o pico de cada nota. O teto de 80% deixa margem no DAC. Cortes baixos aumentam bastante o volume e o ruído capturado.</p>
+      </div>
+      <p class="note">O corte usa a escala digital completa de 24 bits, após o ganho fixo de entrada de 50%. Comece comparando os modos em 10% de corte.</p>
+    </div>
+    <div id="customSettings" hidden>
+      <p class="note">Este modo usa controles próprios. Os ajustes dos modelos aprovados são conservados ao trocar de modo.</p>
+      <p id="graphStatus" class="note"></p>
+      <div class="signal-chain">
+      <fieldset class="input-stage">
+      <legend>1 · Antes da distorção</legend>
+      <svg id="inputGraph" class="graph" role="img" aria-label="Resposta do EQ e corte de graves de entrada"></svg>
+      <p class="legend"><span></span>EQ + corte de graves <span class="eq-only"></span>Só EQ</p>
+      <label for="aperto_hz">Corte de graves / aperto: <output id="aperto_hzValue">80 Hz</output></label>
+      <input id="aperto_hz" type="range" min="20" max="500" step="10" value="80">
+      <p class="note">Remove o extremo grave. Continua independente do EQ abaixo.</p>
+      <label for="entrada_graves_db">Graves — 120 Hz: <output id="entrada_graves_dbValue">0 dB</output></label>
+      <input id="entrada_graves_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="entrada_medios_db">Médios — 800 Hz: <output id="entrada_medios_dbValue">0 dB</output></label>
+      <input id="entrada_medios_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="entrada_agudos_db">Agudos — 2,5 kHz: <output id="entrada_agudos_dbValue">0 dB</output></label>
+      <input id="entrada_agudos_db" type="range" min="-12" max="12" step="1" value="0">
+      <p class="note">Molda quais frequências excitam mais a distorção. Em 0 dB, o novo EQ não altera o sinal.</p>
+      </fieldset>
+      <fieldset>
+      <legend>2 · Distorção</legend>
+      <label for="drive_db">Drive: <output id="drive_dbValue">30 dB</output></label>
+      <input id="drive_db" type="range" min="0" max="80" step="1" value="30">
+      <p class="note">Mais Drive aumenta a saturação. +6 dB ≈ 2×; +60 dB ≈ 1000×; +80 dB ≈ 10000×. Também aumenta a presença do ruído capturado.</p>
+      <label for="curva">Curva de saturação</label>
+      <select id="curva"><option value="0">Suave / arredondada</option><option value="1">Dura / recorte abrupto</option></select>
+      <p class="note">Com Drive muito alto, as duas curvas ficam parecidas. Para comparar, reduza o Drive até a onda começar a cortar.</p>
+      <label for="estagios">Estágios de saturação</label>
+      <select id="estagios"><option value="1" selected>Um estágio</option><option value="2">Dois estágios em sequência</option></select>
+      <label for="assimetria">Assimetria: <output id="assimetriaValue">0%</output></label>
+      <input id="assimetria" type="range" min="0" max="100" step="1" value="0">
+      <p class="note">Muda o tratamento das metades positiva e negativa da onda.</p>
+      <label for="gate_db">Gate de ruído: <output id="gate_dbValue">Desligado</output></label>
+      <input id="gate_db" type="range" min="-90" max="-20" step="1" value="-90">
+      <p class="note">Silencia entre notas abaixo do limiar. Detector na entrada, atuação no final da cadeia. Comece desligado; um limiar alto pode cortar notas fracas.</p>
+      </fieldset>
+      <fieldset class="output-stage">
+      <legend>3 · Depois da distorção</legend>
+      <svg id="outputGraph" class="graph" role="img" aria-label="Resposta do EQ e filtro de brilho de saída"></svg>
+      <p class="legend"><span class="post"></span>EQ + brilho <span class="eq-only"></span>Só EQ</p>
+      <label for="graves_db">Graves — 150 Hz: <output id="graves_dbValue">0 dB</output></label>
+      <input id="graves_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="medios_db">Médios — 900 Hz: <output id="medios_dbValue">0 dB</output></label>
+      <input id="medios_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="agudos_db">Agudos — 3 kHz: <output id="agudos_dbValue">0 dB</output></label>
+      <input id="agudos_db" type="range" min="-12" max="12" step="1" value="0">
+      <label for="brilho_hz">Brilho — corte de agudos: <output id="brilho_hzValue">6000 Hz</output></label>
+      <input id="brilho_hz" type="range" min="1500" max="9000" step="100" value="6000">
+      <p class="note">Molda o som já distorcido, incluindo os harmônicos criados pelo recorte.</p>
+      <label for="mistura">Mistura de efeito: <output id="misturaValue">100%</output></label>
+      <input id="mistura" type="range" min="0" max="100" step="1" value="100">
+      <label for="volume_db">Volume de saída: <output id="volume_dbValue">-12 dB</output></label>
+      <input id="volume_db" type="range" min="-40" max="0" step="1" value="-12">
+      <p class="note">0 dB não atenua o volume. A saída tem proteção em 80% FS. Se o contador de limites crescer muito, reduza o volume ou a equalização. Mistura em 0% ainda passa pelo volume e gate deste modo.</p>
+      </fieldset>
+      </div>
+      <p class="note">Curvas de ganho × frequência dos filtros de cada seção, de 20 Hz a 20 kHz. Não incluem Drive, distorção, mistura, volume, compensação do ADC ou circuito analógico. A distorção cria harmônicos e não pode ser resumida por uma curva de EQ.</p>
+      <button type="button" id="resetCustom">Restaurar ajustes do Personalizado</button>
+    </div>
+    <div class="actions">
+      <button type="submit" id="apply">Aplicar</button>
+      <button type="button" id="saveSettings" disabled>Salvar para a próxima vez</button>
+    </div>
+    <p id="applyStatus" role="status">Escolha o modo e clique em Aplicar.</p>
+    <p id="retentionStatus" role="status"></p>
+    <p class="note">Aplicar permite experimentar. Salvar guarda o modo e todos os ajustes aplicados para recuperar ao ligar; há uma breve pausa no áudio durante a gravação. No celular, arraste os controles na horizontal para ajustar; na vertical, a página rola.</p>
+  </fieldset>
+</form>
+
+<details id="diagnosticsPanel" class="diagnostics-panel">
+<summary>Diagnóstico do sistema <span>RX / TX / DSP / MEMÓRIA</span></summary>
+<p class="note">Resumo atualizado a cada 2 segundos, sem transmitir amostras de áudio.</p>
+<table>
+  <tbody>
+    <tr><th scope="row">Firmware / áudio</th><td id="audioState">—</td></tr>
+    <tr><th scope="row">Modo aplicado</th><td id="appliedMode">—</td></tr>
+    <tr><th scope="row">Ganho / patamar configurados</th><td id="appliedGain">—</td></tr>
+    <tr><th scope="row">Entrada RX / saída TX</th><td id="rates">—</td></tr>
+    <tr><th scope="row">DMA transmitido</th><td id="dma">—</td></tr>
+    <tr><th scope="row">Pico de entrada RX (antes do ganho de 50%)</th><td id="rxPeak">—</td></tr>
+    <tr><th scope="row">Pico de saída (após o efeito)</th><td id="txPeak">—</td></tr>
+    <tr><th scope="row">Falhas RX / TX (total)</th><td id="errors">—</td></tr>
+    <tr><th scope="row">Overflow da fila TX (total)</th><td id="overflow">—</td></tr>
+    <tr><th scope="row">Tratamento da entrada ADC</th><td id="inputStage">—</td></tr>
+    <tr><th scope="row">Amostras cortadas pelo efeito (total)</th><td id="effectCuts">—</td></tr>
+    <tr><th scope="row">Limites de saída do Personalizado (total)</th><td id="customLimits">—</td></tr>
+    <tr><th scope="row">Processamento máximo por bloco (janela)</th><td id="dspTime">—</td></tr>
+    <tr><th scope="row">Processamento médio por bloco (janela)</th><td id="dspAverage">—</td></tr>
+    <tr><th scope="row">Blocos acima do tempo disponível (total)</th><td id="slowBlocks">—</td></tr>
+    <tr><th scope="row">Memória livre / mínima</th><td id="heap">—</td></tr>
+    <tr><th scope="row">Tempo ligado</th><td id="uptime">—</td></tr>
+  </tbody>
+</table>
+<p class="note">Picos da última janela de aproximadamente 1 segundo. Em Bypass, o pico TX deve ficar próximo da metade do pico RX. Cortes do efeito são esperados na distorção. Esta versão usa o módulo ADC com os dois cerâmicos do antigo filtro LIN/RIN removidos.</p>
+</details>
+<footer class="page-footer">PEDAL DSP <span>48 kHz · PCM24 · Wi-Fi local</span></footer>
+<noscript>Ative o JavaScript do navegador para controlar o pedal.</noscript>
+<script>
+/* Resposta dos biquads reais de dsp_filters.c, Fs=48 kHz, coeficientes float32.
+ * Apenas visualizacao no navegador; nao processa audio nem consulta o pedal. */
+(function(root) {
+  'use strict';
+  const FS = 48000;
+  function design(type, hz, db = 0, q = Math.fround(0.70710678)) {
+    hz = Math.fround(hz); db = Math.fround(db); q = Math.fround(q);
+    if (['peak', 'lowShelf', 'highShelf'].includes(type) && db === 0) return [1,0,0,0,0];
+    const w = 6.283185307179586 * hz / FS, co = Math.cos(w), si = Math.sin(w);
+    const A = Math.pow(10, db / 40), alpha = si / (2*q), shelf = si * Math.sqrt(2*A);
+    let b0, b1, b2, a0, a1, a2;
+    if (type === 'lowpass' || type === 'highpass') {
+      const low = type === 'lowpass';
+      b0 = (1 + (low ? -co : co))/2; b1 = (low ? 2 : -2)*b0; b2 = b0;
+      a0 = 1+alpha; a1 = -2*co; a2 = 1-alpha;
+    } else if (type === 'peak') {
+      b0 = 1+alpha*A; b1 = -2*co; b2 = 1-alpha*A;
+      a0 = 1+alpha/A; a1 = -2*co; a2 = 1-alpha/A;
+    } else if (type === 'lowShelf') {
+      b0 = A*((A+1)-(A-1)*co+shelf); b1 = 2*A*((A-1)-(A+1)*co);
+      b2 = A*((A+1)-(A-1)*co-shelf); a0 = (A+1)+(A-1)*co+shelf;
+      a1 = -2*((A-1)+(A+1)*co); a2 = (A+1)+(A-1)*co-shelf;
+    } else if (type === 'highShelf') {
+      b0 = A*((A+1)+(A-1)*co+shelf); b1 = -2*A*((A-1)+(A+1)*co);
+      b2 = A*((A+1)+(A-1)*co-shelf); a0 = (A+1)-(A-1)*co+shelf;
+      a1 = 2*((A-1)-(A+1)*co); a2 = (A+1)-(A-1)*co-shelf;
+    } else throw new Error('Tipo de filtro desconhecido');
+    return [b0/a0, b1/a0, b2/a0, a1/a0, a2/a0].map(Math.fround);
+  }
+  function response(c, hz) {
+    const w = 2*Math.PI*hz/FS, co = Math.cos(w), si = Math.sin(w);
+    const co2 = Math.cos(2*w), si2 = Math.sin(2*w);
+    const nr = c[0]+c[1]*co+c[2]*co2, ni = -c[1]*si-c[2]*si2;
+    const dr = 1+c[3]*co+c[4]*co2, di = -c[3]*si-c[4]*si2;
+    return 10*Math.log10(Math.max(1e-30, (nr*nr+ni*ni)/(dr*dr+di*di)));
+  }
+  function filters(p, input) {
+    const prefix = input ? 'entrada_' : '';
+    const eq = [design('lowShelf', input ? 120 : 150, p[prefix+'graves_db']),
+      design('peak', input ? 800 : 900, p[prefix+'medios_db'], 0.8),
+      design('highShelf', input ? 2500 : 3000, p[prefix+'agudos_db'])];
+    return {eq, total: [...eq, design(input ? 'highpass' : 'lowpass', p[input ? 'aperto_hz' : 'brilho_hz'])]};
+  }
+  const cascade = (list, hz) => list.reduce((db, c) => db+response(c,hz), 0);
+  function points(p, input, count = 181) {
+    const f = filters(p,input);
+    return Array.from({length: count}, (_, i) => {
+      const hz = 20*Math.pow(1000,i/(count-1));
+      return {hz, eq: cascade(f.eq,hz), total: cascade(f.total,hz)};
+    });
+  }
+  function draw(svg, p, input) {
+    const samples = points(p,input), width = 520, height = 246;
+    const left = 48, top = 24, plotW = 448, plotH = 182;
+    const all = samples.flatMap(s => [s.eq,s.total]);
+    const low = Math.min(-12, Math.floor(Math.min(...all)/12)*12);
+    const high = Math.max(12, Math.ceil(Math.max(...all)/12)*12);
+    const x = hz => left+Math.log10(hz/20)/3*plotW;
+    const y = db => top+(high-db)/(high-low)*plotH;
+    const f = n => n.toFixed(2);
+    let markup = '<title>'+(input ? 'Entrada' : 'Saída')+' — resposta dos filtros em dB</title>';
+    markup += '<rect x="48" y="24" width="448" height="182" fill="#fff"/>';
+    const step = high-low > 60 ? 24 : 12;
+    for (let db = low; db <= high; db += step) {
+      markup += '<path d="M48 '+f(y(db))+' H496" stroke="'+(db === 0 ? '#89959c' : '#e1e6e8')+'"/>';
+      markup += '<text x="40" y="'+f(y(db)+5)+'" text-anchor="end">'+(db > 0 ? '+' : '')+db+'</text>';
+    }
+    for (const hz of [20,100,1000,10000,20000]) {
+      markup += '<path d="M'+f(x(hz))+' 24 V206" stroke="#e1e6e8"/>';
+      markup += '<text x="'+f(x(hz))+'" y="228" text-anchor="middle">'+(hz >= 1000 ? hz/1000+'k' : hz)+'</text>';
+    }
+    for (const [key, color, dash] of [['eq','#667780','6 5'],['total',input ? '#076b75' : '#7d4720','']]) {
+      const d = samples.map((s,i) => (i ? 'L' : 'M')+f(x(s.hz))+' '+f(y(s[key]))).join(' ');
+      markup += '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>';
+    }
+    markup += '<text x="8" y="15">dB</text><text x="487" y="244">Hz</text>';
+    svg.setAttribute('viewBox','0 0 '+width+' '+height);
+    svg.innerHTML = markup;
+  }
+  const api = {design,response,filters,cascade,points,draw};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.PedalEQ = api;
+})(globalThis);
+
+</script>
+<script>
+/* Touch: arraste horizontal altera; gesto vertical pertence a rolagem da pagina.
+ * Mouse, teclado e leitores de tela continuam usando o controle nativo. */
+(function(root) {
+  'use strict';
+  function attach(range, changed) {
+    let gesture = null, suppressUntil = 0, held = range.value;
+    range.addEventListener('input', event => {
+      if (gesture || Date.now() < suppressUntil) {
+        range.value = held;
+        event.stopImmediatePropagation();
+      }
+    });
+    range.addEventListener('keydown', () => { suppressUntil = 0; });
+    range.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch') { suppressUntil = 0; return; }
+      if (range.matches(':disabled') || gesture) return;
+      event.preventDefault();
+      held = range.value;
+      gesture = {id: event.pointerId, x: event.clientX, y: event.clientY,
+        value: Number(held), axis: '', width: Math.max(1, range.getBoundingClientRect().width-24)};
+      range.setPointerCapture(event.pointerId);
+    });
+    range.addEventListener('pointermove', event => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX-gesture.x, dy = event.clientY-gesture.y;
+      if (!gesture.axis) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) gesture.axis = 'vertical';
+        else if (Math.abs(dx) > 12 && Math.abs(dx) > 1.35*Math.abs(dy)) gesture.axis = 'horizontal';
+      }
+      if (gesture.axis !== 'horizontal') return;
+      const min = Number(range.min), max = Number(range.max), step = Number(range.step)||1;
+      const value = Math.min(max,Math.max(min, min+Math.round((gesture.value+dx/gesture.width*(max-min)-min)/step)*step));
+      range.value = String(value);
+      if (range.value !== held) { held = range.value; changed(); }
+    });
+    function end(event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      held = range.value;
+      gesture = null;
+      suppressUntil = Date.now()+350;
+      if (range.hasPointerCapture(event.pointerId)) range.releasePointerCapture(event.pointerId);
+    }
+    range.addEventListener('pointerup', end);
+    range.addEventListener('pointercancel', end);
+  }
+  root.PedalSliders = {attach};
+})(globalThis);
+
+</script>
+<script>
+(() => {
+  const state = {"firmware": "PRÉVIA_R11", "modo": 3, "limiar_permil": 100, "nivel_saida_permil": 800, "compensacao_adc_ativa": false, "ganho_entrada_permil": 500, "entrada_alerta": 0, "entrada_pico_retido": 6910000, "entrada_alerta_restante_s": 0, "audio_ativo": true, "armazenamento_disponivel": true, "config_salva": false, "personalizado": {"drive_db": 42, "curva": 1, "estagios": 1, "assimetria": 20, "aperto_hz": 80, "graves_db": 2, "medios_db": -3, "agudos_db": 2, "brilho_hz": 6000, "gate_db": -90, "mistura": 100, "volume_db": -18, "entrada_graves_db": -3, "entrada_medios_db": 4, "entrada_agudos_db": 1}, "entrada_hz": 48000, "saida_hz": 48000, "dma_hz": 48000, "pico_rx_pcm24": 5270000, "pico_tx_pcm24": 2100000, "falhas_rx": 0, "falhas_tx": 0, "fila_tx_overflow": 0, "saturacoes_eq": 0, "amostras_cortadas": 0, "limites_custom": 0, "dsp_max_us": 330, "dsp_media_us": 240, "blocos_lentos": 0, "heap_livre": 120000, "heap_minimo": 110000, "uptime_s": 180};
+  const initialSkin = "carbon";
+  try { if (initialSkin) localStorage.setItem('pedal-skin', initialSkin); } catch (_) {}
+  window.fetch = async (url, options = {}) => {
+    if (options.method === 'POST') {
+      const values = Object.fromEntries([...new URLSearchParams(options.body || '')].map(([k,v]) => [k, Number(v)]));
+      if (url === '/api/personalizado') { state.personalizado = values; state.modo = 3; state.config_salva = false; }
+      else if (url === '/api/config') { Object.assign(state, values); state.config_salva = false; }
+      else if (url === '/api/salvar') state.config_salva = true;
+      else if (url === '/api/entrada/zerar') {
+        state.entrada_alerta = 0; state.entrada_pico_retido = 0; state.entrada_alerta_restante_s = 0;
+      }
+      else return {ok: false, status: 404};
+    } else if (url !== '/api/status') return {ok: false, status: 404};
+    return {ok:true, status:200, json:async () => JSON.parse(JSON.stringify(state))};
+  };
+})();
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const mode = $('mode'), threshold = $('threshold'), outputLevel = $('outputLevel'), fields = $('formFields');
+let loaded = false, dirty = false, saving = false, revision = 0;
+let storageAvailable = false, configSaved = false;
+const number = n => Number(n).toLocaleString('pt-BR');
+const modeName = n => ['Bypass', 'Hard clipping original', 'Hard clipping com ganho', 'Personalizado'][n] ?? 'Modo desconhecido';
+const customDefaults = {drive_db: 30, curva: 0, estagios: 1, assimetria: 0,
+  aperto_hz: 80, graves_db: 0, medios_db: 0, agudos_db: 0,
+  brilho_hz: 6000, gate_db: -90, mistura: 100, volume_db: -12,
+  entrada_graves_db: 0, entrada_medios_db: 0, entrada_agudos_db: 0};
+const customKeys = Object.keys(customDefaults);
+const decimal = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
+const peak = n => (100 * n / 8388608).toFixed(2).replace('.', ',') + '% FS (' + number(n) + ')';
+
+function storageState() {
+  $('saveSettings').disabled = !loaded || dirty || saving || !storageAvailable || configSaved;
+  $('resetInput').disabled = !loaded || saving;
+  $('retentionStatus').textContent = !storageAvailable ? 'Salvamento indisponível.' : dirty ?
+    'Aplique as alterações antes de salvar.' : configSaved ?
+    'Modo e ajustes aplicados estão salvos para a próxima vez.' :
+    'Ajustes aplicados ainda não foram salvos para a próxima vez.';
+}
+
+function setSkin(value) {
+  const skin = ['retro', 'carbon', 'silver', 'simple'].includes(value) ? value : 'retro';
+  document.body.classList.toggle('retro', skin !== 'simple');
+  document.body.classList.toggle('skin-carbon', skin === 'carbon');
+  document.body.classList.toggle('skin-silver', skin === 'silver');
+  $('skinSelect').value = skin;
+}
+try { setSkin(localStorage.getItem('pedal-skin')); } catch (_) { setSkin('retro'); }
+$('skinSelect').addEventListener('change', () => {
+  setSkin($('skinSelect').value);
+  try { localStorage.setItem('pedal-skin', $('skinSelect').value); } catch (_) {}
+});
+
+function renderInput(data) {
+  const raw = Math.max(0, Math.min(8388608, Number(data.pico_rx_pcm24) || 0));
+  const held = Math.max(0, Math.min(8388608, Number(data.entrada_pico_retido) || 0));
+  const level = Number(data.entrada_alerta) || 0;
+  const db = value => value > 0 ? decimal(20*Math.log10(value/8388608)) + ' dBFS' : '−∞ dBFS';
+  $('inputPeak').textContent = decimal(100*raw/8388608) + '%';
+  $('inputDb').textContent = db(raw) + ' · janela de ~1 s';
+  $('inputHeld').textContent = decimal(100*held/8388608) + '%';
+  $('inputHeadroom').textContent = held > 0 ? decimal(-20*Math.log10(held/8388608)) + ' dB de margem no maior pico' : 'Sem picos registrados';
+  $('inputMeterFill').style.clipPath = 'inset(0 '+(100-100*raw/8388608).toFixed(2)+'% 0 0)';
+  $('inputMeter').setAttribute('aria-label', 'Pico de entrada: '+decimal(100*raw/8388608)+'% da escala do ADC');
+  $('calibration').setAttribute('data-level', String(level));
+  $('inputNotice').textContent = level === 2 ? 'PERTO DO LIMITE — reduza o ganho de entrada.' : level === 1 ?
+    'ENTRADA ALTA — reduza o ganho para deixar margem.' : 'NÍVEL COM MARGEM — confira também o circuito analógico.';
+  $('inputHold').textContent = level ? 'Aviso recente · libera em até '+number(data.entrada_alerta_restante_s ?? 10)+' s sem novo pico alto.' : 'Aviso retido por 10 s após um pico alto.';
+}
+
+function showMode() {
+  const hard = mode.value === '1' || mode.value === '2', gained = mode.value === '2';
+  $('hardSettings').hidden = !hard;
+  $('bypassHint').hidden = mode.value !== '0';
+  $('customSettings').hidden = mode.value !== '3';
+  $('gainSettings').hidden = !gained;
+  $('originalHint').hidden = gained;
+  $('thresholdValue').textContent = decimal(Number(threshold.value) / 10) + '%';
+  $('outputValue').textContent = decimal(Number(outputLevel.value) / 10) + '%';
+  $('gainPreview').textContent = 'Normalização: ' + decimal(1000 / Number(threshold.value), 2) +
+    '×. Ganho final com este nível de saída: ' +
+    decimal(Number(outputLevel.value) / Number(threshold.value), 2) + '×.';
+  for (const key of customKeys) {
+    if (key === 'curva' || key === 'estagios') continue;
+    const v = Number($(key).value);
+    const suffix = key.endsWith('_hz') ? ' Hz' : key.endsWith('_db') ? ' dB' : '%';
+    $(key + 'Value').textContent = key === 'gate_db' && v === -90 ? 'Desligado' :
+      String(v) + (key === 'gate_db' ? ' dBFS' : suffix);
+  }
+  const p = Object.fromEntries(customKeys.map(key => [key, Number($(key).value)]));
+  PedalEQ.draw($('inputGraph'), p, true);
+  PedalEQ.draw($('outputGraph'), p, false);
+  $('graphStatus').textContent = dirty ? 'Prévia dos controles — clique em Aplicar para ouvir.' : 'Curvas dos ajustes aplicados.';
+}
+function render(data, updateControls) {
+  renderInput(data);
+  storageAvailable = data.armazenamento_disponivel === true;
+  configSaved = data.config_salva === true;
+  $('connection').textContent = 'Prévia local — dados simulados.';
+  $('connection').className = '';
+  $('audioState').textContent = data.firmware + ' / ' + (data.audio_ativo ? 'ativo' : 'iniciando ou silenciado');
+  $('appliedMode').textContent = modeName(data.modo) +
+    (data.modo === 1 || data.modo === 2 ? ' — limite ' + (data.limiar_permil / 10).toFixed(1) + '%' : '');
+  $('appliedGain').textContent = data.modo === 2 ?
+    decimal(data.nivel_saida_permil / data.limiar_permil, 2) + '× / ' +
+    decimal(data.nivel_saida_permil / 10) + '% FS' : data.modo === 3 ?
+    'Drive ' + data.personalizado.drive_db + ' dB / volume ' + data.personalizado.volume_db + ' dB' :
+    '1,00× / sem ganho adicional';
+  $('rates').textContent = number(data.entrada_hz) + ' / ' + number(data.saida_hz) + ' quadros/s';
+  $('dma').textContent = number(data.dma_hz) + ' quadros/s';
+  $('rxPeak').textContent = peak(data.pico_rx_pcm24);
+  $('txPeak').textContent = peak(data.pico_tx_pcm24);
+  $('errors').textContent = number(data.falhas_rx) + ' / ' + number(data.falhas_tx);
+  $('overflow').textContent = number(data.fila_tx_overflow);
+  $('inputStage').textContent = data.compensacao_adc_ativa ? 'Compensação ativa' :
+    'Sem compensação / ganho fixo ' + decimal((data.ganho_entrada_permil ?? 500)/10, 0) + '%';
+  $('effectCuts').textContent = number(data.amostras_cortadas);
+  $('customLimits').textContent = number(data.limites_custom ?? 0);
+  $('dspTime').textContent = number(data.dsp_max_us ?? 0) + ' µs (bloco nominal: 1000 µs)';
+  $('dspAverage').textContent = number(data.dsp_media_us ?? 0) + ' µs';
+  $('slowBlocks').textContent = number(data.blocos_lentos ?? 0);
+  $('heap').textContent = (data.heap_livre / 1024).toFixed(1) + ' / ' + (data.heap_minimo / 1024).toFixed(1) + ' KiB';
+  $('uptime').textContent = number(data.uptime_s) + ' s';
+  if (updateControls) {
+    mode.value = String(data.modo);
+    threshold.value = String(data.limiar_permil);
+    outputLevel.value = String(data.nivel_saida_permil ?? 800);
+    for (const key of customKeys) $(key).value = String(data.personalizado?.[key] ?? customDefaults[key]);
+    showMode();
+  }
+  storageState();
+}
+async function request(url, options = {}, timeout = 4000) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), timeout);
+  try {
+    const response = await fetch(url, {...options, cache: 'no-store', signal: abort.signal});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+function edited() {
+  dirty = true;
+  revision++;
+  showMode();
+  $('applyStatus').textContent = 'Alterações pendentes. Clique em Aplicar.';
+  storageState();
+}
+for (const id of ['threshold', 'outputLevel', ...customKeys.filter(key => key !== 'curva' && key !== 'estagios')])
+  PedalSliders.attach($(id), edited);
+mode.addEventListener('change', edited);
+threshold.addEventListener('input', edited);
+outputLevel.addEventListener('input', edited);
+for (const key of customKeys) $(key).addEventListener(key === 'curva' || key === 'estagios' ? 'change' : 'input', edited);
+$('resetCustom').addEventListener('click', () => {
+  for (const key of customKeys) $(key).value = String(customDefaults[key]);
+  edited();
+});
+
+async function refresh() {
+  try {
+    if (!saving && !document.hidden) {
+      const current = revision;
+      const data = await request('/api/status');
+      if (current === revision && !saving) {
+        render(data, !dirty);
+        loaded = true;
+        fields.disabled = false;
+        storageState();
+      }
+    }
+  } catch (_) {
+    $('connection').textContent = 'Sem resposta. Confira a conexão com a rede Pedal-DSP.';
+    $('connection').className = 'error';
+    $('inputNotice').textContent = 'SEM CONEXÃO — última leitura; confira a rede do pedal.';
+    $('resetInput').disabled = true;
+  } finally { setTimeout(refresh, 2000); }
+}
+
+$('controls').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!loaded || saving) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  $('applyStatus').textContent = 'Aplicando…';
+  try {
+    const custom = mode.value === '3';
+    const body = custom ? Object.fromEntries(customKeys.map(key => [key, $(key).value])) :
+      {modo: mode.value, limiar_permil: threshold.value, nivel_saida_permil: outputLevel.value};
+    const data = await request(custom ? '/api/personalizado' : '/api/config', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(body).toString()
+    });
+    dirty = false;
+    render(data, true);
+    $('applyStatus').textContent = 'Configuração aplicada.';
+  } catch (_) {
+    $('applyStatus').textContent = 'Não foi possível confirmar. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+$('saveSettings').addEventListener('click', async () => {
+  if (!loaded || dirty || saving || !storageAvailable || configSaved) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  storageState();
+  $('applyStatus').textContent = 'Salvando — breve pausa no áudio…';
+  try {
+    const data = await request('/api/salvar', {method: 'POST'}, 10000);
+    render(data, true);
+    $('applyStatus').textContent = 'Modo e ajustes salvos.';
+  } catch (_) {
+    $('applyStatus').textContent = 'Não foi possível confirmar o salvamento. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+$('resetInput').addEventListener('click', async () => {
+  if (!loaded || saving) return;
+  saving = true;
+  revision++;
+  fields.disabled = true;
+  storageState();
+  try {
+    const data = await request('/api/entrada/zerar', {method: 'POST'});
+    render(data, false); // Calibracao nao descarta rascunhos dos efeitos.
+  } catch (_) {
+    $('inputNotice').textContent = 'Não foi possível zerar. Confira a conexão e tente novamente.';
+  } finally {
+    saving = false;
+    fields.disabled = !loaded;
+    storageState();
+  }
+});
+showMode();
+refresh();
+</script>
+</body>
+</html>

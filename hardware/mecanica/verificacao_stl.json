@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "weld_tolerance_mm": 0.0001,
+  "files": [
+    {
+      "file": "01_BASE.stl",
+      "triangles": 155636,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -90.0,
+        -82.5,
+        -3.552713678800501e-15
+      ],
+      "bbox_max_mm": [
+        90.0,
+        84.5,
+        54.97023391723633
+      ],
+      "size_mm": [
+        180.0,
+        167.0,
+        54.97023391723633
+      ],
+      "volume_mm3": 189429.7142732881,
+      "ok": true
+    },
+    {
+      "file": "02_TAMPA.stl",
+      "triangles": 53556,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -83.0,
+        -75.90643310546875,
+        -4.578489212650298e-14
+      ],
+      "bbox_max_mm": [
+        83.0,
+        76.27981567382812,
+        13.114619255065918
+      ],
+      "size_mm": [
+        166.0,
+        152.18624877929688,
+        13.114619255065964
+      ],
+      "volume_mm3": 76320.0844313501,
+      "ok": true
+    },
+    {
+      "file": "03_SUPORTE_POT.stl",
+      "triangles": 7518,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -22.0,
+        -7.041975975036621,
+        -7.354594804530063e-15
+      ],
+      "bbox_max_mm": [
+        22.0,
+        8.066633224487305,
+        19.82306480407715
+      ],
+      "size_mm": [
+        44.0,
+        15.108609199523926,
+        19.823064804077156
+      ],
+      "volume_mm3": 4000.557701177824,
+      "ok": true
+    },
+    {
+      "file": "04_SUPORTE_LED.stl",
+      "triangles": 5536,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -48.0,
+        -74.4437484741211,
+        -2.842170943040401e-14
+      ],
+      "bbox_max_mm": [
+        48.0,
+        -16.275501251220703,
+        9.034965515136719
+      ],
+      "size_mm": [
+        96.0,
+        58.16824722290039,
+        9.034965515136747
+      ],
+      "volume_mm3": 5349.971479488639,
+      "ok": true
+    },
+    {
+      "file": "05_KNOB.stl",
+      "triangles": 23730,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -17.992454528808594,
+        -12.992454528808594,
+        -1.729325504410545e-14
+      ],
+      "bbox_max_mm": [
+        7.992454528808594,
+        12.992454528808594,
+        11.600000381469727
+      ],
+      "size_mm": [
+        25.984909057617188,
+        25.984909057617188,
+        11.600000381469744
+      ],
+      "volume_mm3": 4119.949193835344,
+      "ok": true
+    },
+    {
+      "file": "09_TESTE_INSERTOS_OPCIONAL.stl",
+      "triangles": 3112,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -25.0,
+        -13.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        25.0,
+        13.0,
+        7.0
+      ],
+      "size_mm": [
+        50.0,
+        26.0,
+        7.0
+      ],
+      "volume_mm3": 8745.45235415845,
+      "ok": true
+    },
+    {
+      "file": "10_TESTE_P10_P4_ANTIGIRO.stl",
+      "triangles": 2292,
+      "degenerate_after_weld": 0,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "bbox_min_mm": [
+        -31.0,
+        -6.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        31.0,
+        6.0,
+        20.0
+      ],
+      "size_mm": [
+        62.0,
+        12.0,
+        20.0
+      ],
+      "volume_mm3": 3279.5492538745675,
+      "ok": true
+    }
+  ]
+}
